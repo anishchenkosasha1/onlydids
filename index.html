@@ -6,13 +6,13 @@
     <title>OnlyDids — Ексклюзивний клуб справжніх дідів</title>
     <!-- Підключення Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Шрифт Inter та Playfair Display для преміального вайбу -->
+    <!-- Шрифт Inter та Playfair Display -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <!-- Іконки Lucide -->
     <script src="https://unpkg.com/lucide@latest"></script>
-    
+
     <script>
         tailwind.config = {
             theme: {
@@ -22,31 +22,16 @@
                         serif: ['Playfair Display', 'serif'],
                     },
                     colors: {
-                        gold: {
-                            400: '#FBBF24',
-                            500: '#F59E0B',
-                            600: '#D97706',
-                        },
                         dark: {
-                            950: '#09090B',
-                            900: '#121215',
-                            800: '#1C1C21',
-                            700: '#27272E',
-                        }
-                    },
-                    animation: {
-                        'float': 'float 4s ease-in-out infinite',
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                        'shimmer': 'shimmer 2.5s linear infinite',
-                    },
-                    keyframes: {
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0)' },
-                            '50%': { transform: 'translateY(-8px)' },
+                            950: '#09090b',
+                            900: '#121216',
+                            800: '#1c1c22',
+                            700: '#272730',
                         },
-                        shimmer: {
-                            '0%': { backgroundPosition: '-200% 0' },
-                            '100%': { backgroundPosition: '200% 0' },
+                        gold: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
                         }
                     }
                 }
@@ -55,206 +40,223 @@
     </script>
 
     <style>
-        /* Кастомні стилі для скролбару та скляного ефекту */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #09090B;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #27272E;
-            border-radius: 9999px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #F59E0B;
+        body {
+            background-color: #09090b;
+            color: #fafafa;
+            overflow-x: hidden;
         }
         .glass-card {
-            background: rgba(28, 28, 33, 0.75);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-        .gold-gradient-text {
-            background: linear-gradient(135deg, #FDE68A 0%, #F59E0B 50%, #B45309 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
+            background: rgba(24, 24, 29, 0.72);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
         }
         .gold-btn {
-            background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+            transition: all 0.25s ease;
         }
         .gold-btn:hover {
-            transform: translateY(-2px);
+            filter: brightness(1.08);
+            transform: translateY(-1px);
             box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.4);
         }
-        .blur-content {
-            filter: blur(14px);
-            transition: filter 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-            user-select: none;
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 18px rgba(245, 158, 11, 0.25); }
+            50% { box-shadow: 0 0 32px rgba(245, 158, 11, 0.55); }
         }
-        .unblurred {
-            filter: blur(0px);
-            user-select: auto;
+        .donate-glow {
+            animation: pulseGlow 2.8s infinite;
         }
     </style>
 </head>
-<body class="bg-dark-950 text-zinc-100 font-sans antialiased selection:bg-amber-500 selection:text-dark-950 overflow-x-hidden">
+<body class="min-h-screen flex flex-col selection:bg-amber-500 selection:text-black">
 
-    <!-- Спливаюче повідомлення (Toast) замість alert() -->
-    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+    <!-- Контейнер для сповіщень (замість alert) -->
+    <div id="toast-container" class="fixed bottom-4 right-4 z-[100] flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
 
-    <!-- Навігаційна панель -->
+    <!-- ВЕРХНЯ ПАНЕЛЬ НАВІГАЦІЇ -->
     <header class="sticky top-0 z-40 glass-card border-b border-white/10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-16 sm:h-20">
-                <!-- Логотип -->
-                <a href="#" class="flex items-center gap-2.5 group">
-                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-600 flex items-center justify-center text-dark-950 font-black text-xl shadow-lg shadow-amber-500/20 group-hover:rotate-6 transition-transform">
-                        👴
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2">
+            <!-- Логотип -->
+            <a href="#" class="flex items-center gap-2.5 shrink-0">
+                <div class="w-10 h-10 rounded-2xl gold-btn flex items-center justify-center text-2xl shadow-lg">
+                    👴
+                </div>
+                <div>
+                    <div class="font-extrabold text-lg sm:text-xl tracking-tight text-white flex items-center gap-1">
+                        Only<span class="text-amber-400">Dids</span>
+                        <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-500/30 font-bold">18+ СТАЖУ</span>
                     </div>
-                    <div>
-                        <span class="text-xl sm:text-2xl font-extrabold tracking-tight text-white">Only<span class="text-amber-400">Dids</span></span>
-                        <span class="hidden sm:inline-block ml-2 text-[10px] uppercase tracking-widest bg-amber-500/15 text-amber-400 px-2 py-0.5 rounded-full border border-amber-500/30 font-semibold">18+ (Стаж)</span>
-                    </div>
+                    <p class="text-[10px] text-zinc-400 hidden sm:block">Ексклюзивні поради від легенд під’їзду</p>
+                </div>
+            </a>
+
+            <!-- Гаманець, Пенсія, Кнопка Донату та Профіль -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- Гаманець -->
+                <div class="flex items-center gap-2 bg-dark-900/90 border border-white/10 rounded-2xl px-2.5 sm:px-3.5 py-1.5 text-xs sm:text-sm font-bold">
+                    <span id="user-uah" class="text-amber-400">0 грн</span>
+                    <span class="text-zinc-600">|</span>
+                    <span id="user-jars" class="text-emerald-400">0 🫙</span>
+                </div>
+
+                <!-- Кнопка Пенсії (1 раз на годину після реєстрації) -->
+                <button id="pension-btn" onclick="addPension()" class="px-3 py-2 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs sm:text-sm flex items-center gap-1.5 transition">
+                    <i id="pension-icon" data-lucide="lock" class="w-4 h-4"></i>
+                    <span id="pension-btn-label">Пенсія (Вхід)</span>
+                </button>
+
+                <!-- Кнопка-посилання на Донат -->
+                <a href="#donate-section" onclick="handleDonateHeaderClick(event)" class="donate-glow px-3.5 sm:px-4 py-2 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shrink-0">
+                    <i data-lucide="heart" class="w-4 h-4 fill-current"></i>
+                    <span>Задонатити</span>
                 </a>
 
-                <!-- Баланс користувача (Пенсія та Банки огірків) та Акаунт -->
-                <div class="flex items-center gap-2 sm:gap-3">
-                    <!-- Окрема красива кнопка-посилання на донат у шапці -->
-                    <a href="https://send.monobank.ua/" target="_blank" rel="noopener noreferrer" onclick="handleHeaderDonateClick(event)" class="px-3 py-1.5 sm:px-4 sm:py-2 rounded-2xl bg-gradient-to-r from-rose-500/20 to-amber-500/20 hover:from-rose-500/30 hover:to-amber-500/30 border border-amber-400/40 text-amber-300 hover:text-amber-200 font-bold text-xs sm:text-sm flex items-center gap-1.5 shadow-md shadow-amber-500/10 transition active:scale-95">
-                        <i data-lucide="heart-handshake" class="w-4 h-4 text-rose-400"></i>
-                        <span>Задонатити</span>
-                    </a>
-
-                    <div class="flex items-center gap-2 bg-dark-800/90 border border-white/10 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl text-xs sm:text-sm">
-                        <span class="text-zinc-400 hidden lg:inline">Гаманець:</span>
-                        <span id="user-uah" class="font-bold text-amber-400">0 грн</span>
-                        <span class="text-zinc-600">|</span>
-                        <span id="user-jars" class="font-bold text-emerald-400">0 🫙</span>
-                    </div>
-                    <button id="pension-btn" onclick="addPension()" class="p-2.5 sm:px-3.5 sm:py-2 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs sm:text-sm font-medium transition flex items-center gap-1.5 active:scale-95" title="Пенсія доступна після реєстрації">
-                        <i id="pension-icon" data-lucide="lock" class="w-4 h-4 text-amber-400"></i>
-                        <span id="pension-btn-label" class="hidden md:inline">Пенсія</span>
-                    </button>
-
-                    <!-- Кнопка входу / Профіль користувача -->
-                    <div id="auth-header-slot">
-                        <button onclick="openAuthModal()" class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
-                            <i data-lucide="log-in" class="w-4 h-4"></i>
-                            <span>Увійти</span>
-                        </button>
-                    </div>
-                </div>
+                <!-- Кнопка Входу / Картка профілю -->
+                <button id="header-auth-btn" onclick="openAuthModal()" class="px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
+                    <i data-lucide="user" class="w-4 h-4 text-amber-400"></i>
+                    <span id="header-auth-label">Увійти</span>
+                </button>
             </div>
         </div>
     </header>
 
-    <!-- Головний екран (Hero Section) -->
-    <section class="relative pt-12 pb-16 sm:pt-20 sm:pb-24 overflow-hidden">
-        <!-- Декоративне фонове світіння -->
-        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[350px] bg-amber-500/15 blur-[130px] rounded-full pointer-events-none"></div>
-        
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
-            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/25 text-amber-300 text-xs sm:text-sm font-medium mb-6 animate-float">
-                <span>🔥 Топ-1 платформа мудрості без цензури та нагляду баби Галі</span>
-            </div>
-            
-            <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-[1.1]">
-                Справжній <span class="font-serif italic gold-gradient-text">ексклюзив</span>,<br class="hidden sm:block"> перевірений роками та радикулітом
-            </h1>
-            
-            <p class="max-w-2xl mx-auto text-zinc-400 text-base sm:text-lg mb-8 leading-relaxed">
-                Забудь про інфоциган. Отримуй приватний доступ до секретних рибних місць, креслень вічного карбюратора «Жигулів», рецептів хреновухи та заборонених дебютів у шахи.
-            </p>
-
-            <!-- Статистика платформи -->
-            <div class="grid grid-cols-3 max-w-xl mx-auto gap-4 p-4 rounded-3xl glass-card mb-10">
-                <div>
-                    <div class="text-xl sm:text-2xl font-extrabold text-white">1 420+</div>
-                    <div class="text-xs text-zinc-400">Авторитетних дідів</div>
-                </div>
-                <div class="border-x border-white/10">
-                    <div id="global-donates" class="text-xl sm:text-2xl font-extrabold text-amber-400">84 950 грн</div>
-                    <div class="text-xs text-zinc-400">Зібрано на валідол</div>
-                </div>
-                <div>
-                    <div class="text-xl sm:text-2xl font-extrabold text-emerald-400">9 812</div>
-                    <div class="text-xs text-zinc-400">Банок закруток</div>
-                </div>
-            </div>
-
-            <!-- Перемикач категорій -->
-            <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3" id="category-filters">
-                <button data-cat="all" class="cat-btn active px-4 py-2.5 rounded-2xl text-sm font-semibold bg-amber-500 text-dark-950 shadow-lg shadow-amber-500/25 transition">
-                    🌟 Всі діди
-                </button>
-                <button data-cat="fishing" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-dark-800 hover:bg-dark-700 text-zinc-300 border border-white/10 transition">
-                    🎣 Риболовля
-                </button>
-                <button data-cat="garage" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-dark-800 hover:bg-dark-700 text-zinc-300 border border-white/10 transition">
-                    🔧 Гараж
-                </button>
-                <button data-cat="dacha" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-dark-800 hover:bg-dark-700 text-zinc-300 border border-white/10 transition">
-                    🥒 Дача і закрутки
-                </button>
-                <button data-cat="chess" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-dark-800 hover:bg-dark-700 text-zinc-300 border border-white/10 transition">
-                    ♟️ Шахи
-                </button>
-                <button data-cat="bench" class="cat-btn px-4 py-2.5 rounded-2xl text-sm font-semibold bg-dark-800 hover:bg-dark-700 text-zinc-300 border border-white/10 transition">
-                    🪑 Політика на лавочці
-                </button>
-            </div>
-        </div>
-    </section>
-
-    <!-- Сітка карток топ-креаторів -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-24">
-        <div class="flex items-center justify-between mb-8">
-            <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-2.5">
-                <span class="w-2.5 h-8 bg-amber-500 rounded-full inline-block"></span>
-                Топ-креатори місяця
-            </h2>
-            <span class="text-xs sm:text-sm text-zinc-400">Оновлюється після обіднього сну</span>
-        </div>
-
-        <!-- Контейнер для карток -->
-        <div id="creators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-            <!-- Картки генеруються через JS для повної інтерактивності -->
-        </div>
-
-        <!-- Стрічка платного ексклюзивного контенту (Pay-Per-View) -->
-        <div class="mt-20 pt-14 border-t border-white/10">
-            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div>
-                    <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-400 text-xs font-bold mb-2">
-                        🔥 ГАРЯЧА СТРІЧКА PAY-PER-VIEW
+    <!-- ГОЛОВНИЙ ЕКРАН (HERO) -->
+    <main class="flex-1">
+        <section class="relative py-12 sm:py-20 px-4 sm:px-6 overflow-hidden border-b border-white/5">
+            <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(245,158,11,0.14),transparent_50%)] pointer-events-none"></div>
+            <div class="max-w-7xl mx-auto grid lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold">
+                        <span>🔥 ПРЕМІАЛЬНИЙ ДОСТУП ДО МУДРОСТІ ПОКОЛІНЬ</span>
                     </div>
-                    <h2 class="text-2xl sm:text-3xl font-bold flex items-center gap-2.5">
-                        <span class="w-2.5 h-8 bg-amber-500 rounded-full inline-block"></span>
-                        Закриті пости, креслення та голосові від дідів
-                    </h2>
+                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.1]">
+                        Гарячі секрети <span class="font-serif italic text-amber-400">справжніх дідів</span> без цензури
+                    </h1>
+                    <p class="text-zinc-400 text-sm sm:text-lg max-w-2xl leading-relaxed">
+                        Закриті рибні точки на Дніпрі, заборонені креслення карбюраторів, елітні рецепти хреновухи та живий AI-чат із легендами двору. Підписуйся за гривні або банки хрустких огірків!
+                    </p>
+                    <div class="flex flex-wrap items-center gap-3 pt-2">
+                        <a href="#creators-section" class="px-6 py-3.5 rounded-2xl gold-btn text-dark-950 font-extrabold text-sm sm:text-base flex items-center gap-2">
+                            <span>Обрати свого діда</span>
+                            <i data-lucide="arrow-down-right" class="w-5 h-5"></i>
+                        </a>
+                        <button onclick="openAuthModal('register')" class="px-6 py-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-bold text-sm sm:text-base transition flex items-center gap-2">
+                            <span>Отримати +300 грн за реєстрацію</span>
+                        </button>
+                    </div>
                 </div>
-                <span class="text-xs sm:text-sm text-zinc-400">Купуй окремі лоти або відкривай все через VIP-підписку</span>
+
+                <!-- Картка статистики фонду -->
+                <div class="lg:col-span-5">
+                    <div class="glass-card border border-amber-500/25 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5 relative">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Фонд підтримки дідів</span>
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold">● Збір активний</span>
+                        </div>
+                        <div>
+                            <div id="global-donates" class="text-3xl sm:text-4xl font-extrabold text-white">84 950 грн</div>
+                            <p class="text-xs text-zinc-400 mt-1">Зібрано на валідол, нові вудки та солідол</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-dark-900/90 border border-white/10 space-y-2">
+                            <div class="flex items-center justify-between text-xs text-zinc-400">
+                                <span>Пряма картка підтримки:</span>
+                                <button onclick="copyDonateCard(event)" class="text-amber-400 hover:text-amber-300 font-bold flex items-center gap-1">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i> Копіювати
+                                </button>
+                            </div>
+                            <div class="font-mono text-base sm:text-lg font-extrabold text-white tracking-wider">4441 1110 1485 6615</div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full py-3.5 rounded-2xl gold-btn text-dark-950 font-extrabold text-sm flex items-center justify-center gap-2">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Підтримати дідів прямо зараз</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ТОП ДІДУСІВ ТА ФІЛЬТРИ -->
+        <section id="creators-section" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Топ-дідусі клубу</h2>
+                    <p class="text-zinc-400 text-sm mt-1">Оформлюй VIP-підписку, відкривай закриті пости та спілкуйся в живому чаті</p>
+                </div>
+
+                <!-- Фільтр категорій -->
+                <div class="flex items-center gap-2 overflow-x-auto pb-1">
+                    <button onclick="filterCreators('all', this)" class="cat-btn active-cat px-4 py-2 rounded-xl bg-amber-500 text-dark-950 font-bold text-xs sm:text-sm shrink-0 transition">Усі діди</button>
+                    <button onclick="filterCreators('fishing', this)" class="cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition">🎣 Риболовля</button>
+                    <button onclick="filterCreators('garage', this)" class="cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition">🔧 Гараж</button>
+                    <button onclick="filterCreators('dacha', this)" class="cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition">🥒 Дача</button>
+                    <button onclick="filterCreators('chess', this)" class="cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition">♟️ Шахи</button>
+                    <button onclick="filterCreators('bench', this)" class="cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition">🪑 Лавочка</button>
+                </div>
             </div>
 
-            <!-- Контейнер стрічки платних постів -->
-            <div id="feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
-                <!-- Генерується динамічно через JS -->
+            <!-- Сітка карток креаторів -->
+            <div id="creators-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </section>
+
+        <!-- СТРІЧКА ПЛАТНОГО КОНТЕНТУ (PAY-PER-VIEW) -->
+        <section class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-white/10 space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Ексклюзивна стрічка</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Гарячі секрети за окрему плату</h2>
+                    <p class="text-zinc-400 text-sm mt-1">Викупляй окремі креслення, карти кльову та інсайди з лавочки за гривні або огірки</p>
+                </div>
             </div>
-        </div>
+
+            <div id="feed-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+        </section>
+
+        <!-- СЕКЦІЯ ДОНАТУ -->
+        <section id="donate-section" class="max-w-4xl mx-auto px-4 sm:px-6 py-14">
+            <div class="glass-card border border-amber-500/30 rounded-3xl p-6 sm:p-10 text-center space-y-6 shadow-2xl">
+                <div class="w-16 h-16 rounded-3xl gold-btn flex items-center justify-center text-3xl mx-auto shadow-lg">💛</div>
+                <div class="space-y-2">
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Підтримай легенд українського двору</h2>
+                    <p class="text-zinc-400 text-sm sm:text-base max-w-xl mx-auto">
+                        Кожен донат іде на свіжу прикормку для карася, нові шахові фігури та валідол для головних аналітиків під’їзду.
+                    </p>
+                </div>
+
+                <div class="max-w-md mx-auto p-4 rounded-2xl bg-dark-900 border border-white/15 flex items-center justify-between gap-3">
+                    <div class="text-left">
+                        <div class="text-[11px] text-zinc-400">Картка для прямого переказу:</div>
+                        <div class="font-mono text-base sm:text-lg font-extrabold text-amber-400">4441 1110 1485 6615</div>
+                    </div>
+                    <button onclick="copyDonateCard(event)" class="px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-white text-xs font-bold flex items-center gap-1.5 transition">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                        <span>Копіювати</span>
+                    </button>
+                </div>
+
+                <div>
+                    <button onclick="openDonateModal()" class="px-8 py-4 rounded-2xl gold-btn text-dark-950 font-extrabold text-base inline-flex items-center gap-2 shadow-xl">
+                        <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        <span>Перейти до переказу на картку</span>
+                    </button>
+                </div>
+            </div>
+        </section>
     </main>
 
-    <!-- Блок швидких донатів -->
-    <!-- МОДАЛЬНЕ ВІКНО: Перегляд приватного посту діда -->
+    <!-- ФУТЕР -->
+    <footer class="border-t border-white/10 py-8 px-4 sm:px-6 text-center text-xs text-zinc-500">
+        <p>© 2026 OnlyDids Україна. Всі права захищено досвідом, солідолом та міцним сном після обіду.</p>
+    </footer>
+
+    <!-- МОДАЛЬНЕ ВІКНО: Перегляд платного контенту -->
     <div id="content-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="glass-card border border-amber-500/30 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl transform transition-all">
-            <div class="flex items-center justify-between p-5 border-b border-white/10 bg-dark-900/70">
+        <div class="glass-card border border-white/15 rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-white/10 bg-dark-900/80">
                 <div class="flex items-center gap-3">
                     <span id="modal-avatar" class="text-2xl bg-dark-800 p-2 rounded-2xl">👴</span>
                     <div>
-                        <h4 id="modal-author" class="font-extrabold text-white text-base">Дід Петро</h4>
-                        <p id="modal-tag" class="text-xs text-zinc-400">@petro_karas_vip</p>
+                        <h4 id="modal-author" class="font-bold text-white text-sm">Автор</h4>
+                        <span id="modal-category" class="text-[11px] text-amber-400">Категорія</span>
                     </div>
                 </div>
                 <button onclick="closeModal('content-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
@@ -262,72 +264,76 @@
                 </button>
             </div>
             <div class="p-6 space-y-4">
-                <h3 id="modal-post-title" class="text-lg font-extrabold text-white leading-snug"></h3>
-                <div class="relative rounded-2xl overflow-hidden bg-dark-900 border border-white/10 p-5 min-h-[190px] flex flex-col justify-center">
-                    <div id="secret-payload" class="blur-content space-y-3 text-center">
-                        <div id="modal-secret-visual"></div>
-                        <p id="modal-secret-text" class="text-xs sm:text-sm text-zinc-200 leading-relaxed text-left"></p>
-                    </div>
-                    <div id="lock-overlay" class="absolute inset-0 bg-dark-950/75 backdrop-blur-[2px] flex flex-col items-center justify-center p-4 text-center z-10">
-                        <div class="w-11 h-11 rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400 mb-2">
-                            <i data-lucide="lock" class="w-5 h-5"></i>
-                        </div>
-                        <p class="text-xs font-bold text-white mb-3">Оформіть VIP-підписку на діда, щоб відкрити секрет</p>
-                        <div class="flex flex-wrap justify-center gap-2">
-                            <button id="modal-sub-uah-btn" class="px-4 py-2 rounded-xl gold-btn text-dark-950 font-extrabold text-xs">
-                                Підписатися за 50 грн
-                            </button>
-                            <button id="modal-sub-jar-btn" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
-                                За 1 банку 🫙
-                            </button>
-                        </div>
-                    </div>
-                </div>
+                <h3 id="modal-title" class="text-lg font-extrabold text-white">Заголовок секрету</h3>
+                <div id="modal-body" class="space-y-3 text-sm text-zinc-300 leading-relaxed"></div>
             </div>
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО: Прямий донат на картку -->
+    <!-- МОДАЛЬНЕ ВІКНО: Донат на картку 4441 1110 1485 6615 -->
     <div id="donate-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
-        <div class="glass-card border border-amber-500/30 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform transition-all">
-            <div class="flex items-center justify-between p-5 border-b border-white/10 bg-dark-900/70">
+        <div class="glass-card border border-white/15 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl">
+            <div class="flex items-center justify-between p-5 border-b border-white/10 bg-dark-900/80">
                 <div class="flex items-center gap-2.5">
                     <span class="text-2xl">💳</span>
                     <div>
-                        <h4 class="font-extrabold text-white text-base">Підтримати дідів донатом</h4>
-                        <p class="text-[11px] text-zinc-400">Прямий переказ на картку фонду клубу</p>
+                        <h4 class="font-extrabold text-white text-base">Донат на картку клубу</h4>
+                        <p class="text-[11px] text-zinc-400">Прямий переказ на картку підтримки дідів</p>
                     </div>
                 </div>
                 <button onclick="closeModal('donate-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
                     <i data-lucide="x" class="w-5 h-5"></i>
                 </button>
             </div>
-            <div class="p-6 space-y-5">
-                <div class="rounded-2xl bg-gradient-to-br from-dark-800 to-dark-950 border border-amber-500/40 p-5 relative overflow-hidden">
-                    <div class="flex items-center justify-between text-xs text-amber-400 font-semibold mb-4">
-                        <span>ONLYDIDS VIP CARD</span>
-                        <span>🇺🇦 UAH</span>
+
+            <div class="p-6 space-y-4">
+                <div class="p-3.5 rounded-2xl bg-dark-900 border border-amber-500/30 flex items-center justify-between gap-2">
+                    <div>
+                        <div class="text-[11px] text-zinc-400">Картка отримувача (скопійовано):</div>
+                        <div class="font-mono text-base font-extrabold text-amber-400">4441 1110 1485 6615</div>
                     </div>
-                    <div class="font-mono text-lg sm:text-xl font-extrabold text-white tracking-widest mb-4 select-all">
-                        4441 1110 1485 6615
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <span class="text-[11px] text-zinc-400">Отримувач: Рада Старійшин</span>
-                        <button onclick="copyDonateCard(event)" class="px-3 py-1.5 rounded-xl gold-btn text-dark-950 font-extrabold text-xs flex items-center gap-1.5">
-                            <i data-lucide="copy" class="w-3.5 h-3.5"></i>
-                            <span>Скопіювати картку</span>
-                        </button>
-                    </div>
+                    <button onclick="copyDonateCard(event)" class="p-2.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 transition" title="Скопіювати картку">
+                        <i data-lucide="copy" class="w-4 h-4"></i>
+                    </button>
                 </div>
 
-                <div class="space-y-2.5">
-                    <a href="https://send.monobank.ua/" target="_blank" rel="noopener noreferrer" onclick="copyDonateCard()" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg">
-                        <i data-lucide="external-link" class="w-4 h-4"></i>
-                        <span>Перейти на сторінку переказу</span>
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-zinc-400">Оберіть або введіть суму донату (грн):</label>
+                    <div class="grid grid-cols-4 gap-2">
+                        <button type="button" onclick="selectDonateAmount(50, this)" class="donate-amt-btn py-2 rounded-xl bg-amber-500/20 border border-amber-500 text-amber-300 font-bold text-xs transition">50 ₴</button>
+                        <button type="button" onclick="selectDonateAmount(100, this)" class="donate-amt-btn py-2 rounded-xl bg-dark-800 border border-white/10 text-zinc-300 hover:border-white/30 font-bold text-xs transition">100 ₴</button>
+                        <button type="button" onclick="selectDonateAmount(250, this)" class="donate-amt-btn py-2 rounded-xl bg-dark-800 border border-white/10 text-zinc-300 hover:border-white/30 font-bold text-xs transition">250 ₴</button>
+                        <button type="button" onclick="selectDonateAmount(500, this)" class="donate-amt-btn py-2 rounded-xl bg-dark-800 border border-white/10 text-zinc-300 hover:border-white/30 font-bold text-xs transition">500 ₴</button>
+                    </div>
+                    <input id="custom-donate-input" type="number" min="10" max="50000" value="50" oninput="onCustomDonateInput(this.value)" placeholder="Або введіть свою суму..." class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-amber-500">
+                </div>
+
+                <!-- Прямий переказ на картку 4441 1110 1485 6615 -->
+                <a id="direct-bank-transfer-link" href="https://next.privat24.ua/money-transfer/card" target="_blank" rel="noopener noreferrer" onclick="handleDirectBankDonate()" class="w-full py-3.5 px-4 rounded-2xl gold-btn text-dark-950 font-extrabold text-sm flex items-center justify-center gap-2 shadow-xl transition active:scale-[0.99]">
+                    <i data-lucide="credit-card" class="w-4 h-4"></i>
+                    <span>Переказати на картку (Приват24)</span>
+                    <span id="gpay-amount-badge" class="px-2 py-0.5 rounded-lg bg-dark-950/15 text-dark-950 text-xs font-extrabold">50 ₴</span>
+                    <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+
+                <!-- Додаткові способи: P2P переказ на картку та підтвердження донату у клубі -->
+                <div class="grid grid-cols-2 gap-2">
+                    <a href="https://send.monobank.ua/jar" target="_blank" rel="noopener noreferrer" onclick="handleMonobankDonate(event)" class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <span>Monobank / P2P</span>
+                        <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
                     </a>
-                    <p class="text-[11px] text-center text-zinc-400">
-                        Номер картки <span class="text-amber-300 font-mono">4441 1110 1485 6615</span> скопійовано в буфер обміну для зручної вставки у банкінгу.
-                    </p>
+                    <button type="button" onclick="confirmClubDonate()" class="py-2.5 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                        <span>Я вже переказав</span>
+                    </button>
+                </div>
+
+                <div id="donate-success-receipt" class="hidden rounded-2xl bg-emerald-500/15 border border-emerald-500/35 p-3.5 text-xs text-emerald-300 space-y-1">
+                    <div class="font-extrabold flex items-center gap-1.5">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Донат зараховано у фонд клубу!</span>
+                    </div>
+                    <p id="donate-receipt-text" class="text-[11px] text-emerald-200/80"></p>
                 </div>
             </div>
         </div>
@@ -336,7 +342,6 @@
     <!-- МОДАЛЬНЕ ВІКНО: Приватний чат з дідом -->
     <div id="chat-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
         <div class="glass-card border border-white/15 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl flex flex-col h-[540px]">
-            <!-- Шапка чату -->
             <div class="flex items-center justify-between p-4 border-b border-white/10 bg-dark-900/80">
                 <div class="flex items-center gap-3">
                     <div class="relative">
@@ -356,25 +361,14 @@
                 </button>
             </div>
 
-            <!-- Повідомлення -->
-            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm">
-                <!-- Генеруються динамічно -->
+            <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-3 text-sm"></div>
+
+            <div class="px-4 py-2 border-t border-white/5 flex gap-1.5 overflow-x-auto">
+                <button onclick="sendQuickQuestion('Як тиск сьогодні і що по погоді?')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">Як тиск?</button>
+                <button onclick="sendQuickQuestion('Поділися головним секретом твоєї справи!')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">Секрет майстра</button>
+                <button onclick="sendQuickQuestion('Що скажеш про сучасну молодь?')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">Про молодь</button>
             </div>
 
-            <!-- Швидкі питання -->
-            <div class="px-4 py-2 border-t border-white/5 flex gap-1.5 overflow-x-auto no-scrollbar">
-                <button onclick="sendQuickQuestion('Як тиск сьогодні і що по погоді?')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">
-                    Як тиск?
-                </button>
-                <button onclick="sendQuickQuestion('Поділися головним секретом твоєї справи!')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">
-                    Секрет майстра
-                </button>
-                <button onclick="sendQuickQuestion('Що скажеш про сучасну молодь?')" class="shrink-0 text-xs bg-dark-800 hover:bg-dark-700 text-zinc-300 px-3 py-1.5 rounded-full border border-white/10 transition">
-                    Про молодь
-                </button>
-            </div>
-
-            <!-- Поле вводу -->
             <form onsubmit="handleChatSubmit(event)" class="p-3 bg-dark-900/90 border-t border-white/10 flex gap-2">
                 <input id="chat-input" type="text" placeholder="Написати діду (голосніше, він погано бачить)..." class="flex-1 bg-dark-800 border border-white/10 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-500">
                 <button id="chat-submit-btn" type="submit" class="px-4 py-2.5 rounded-xl gold-btn text-dark-950 font-bold text-sm flex items-center justify-center disabled:opacity-50">
@@ -384,16 +378,15 @@
         </div>
     </div>
 
-    <!-- МОДАЛЬНЕ ВІКНО: Повноцінна реєстрація та вхід через Google та Apple (iPhone) -->
+    <!-- МОДАЛЬНЕ ВІКНО: Реєстрація та вхід із паролем через Google та Apple (iPhone) -->
     <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
         <div class="glass-card border border-white/15 rounded-3xl max-w-md w-full overflow-hidden shadow-2xl transform transition-all">
-            <!-- Шапка -->
             <div class="flex items-center justify-between p-5 border-b border-white/10 bg-dark-900/70">
                 <div class="flex items-center gap-2.5">
                     <span class="text-2xl">🪪</span>
                     <div>
                         <h4 id="auth-modal-title" class="font-extrabold text-white text-base">Посвідчення клубу OnlyDids</h4>
-                        <p class="text-[11px] text-zinc-400">Швидка авторизація та синхронізація прогресу</p>
+                        <p class="text-[11px] text-zinc-400">Авторизація з паролем та збереженням профілю</p>
                     </div>
                 </div>
                 <button onclick="closeModal('auth-modal')" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-400 hover:text-white transition">
@@ -401,7 +394,6 @@
                 </button>
             </div>
 
-            <!-- Контент вікна авторизації -->
             <div class="p-6">
                 <!-- Перемикач Вхід / Реєстрація -->
                 <div id="auth-tabs" class="grid grid-cols-2 p-1 rounded-2xl bg-dark-900 border border-white/10 mb-6">
@@ -409,24 +401,22 @@
                         Вхід у клуб
                     </button>
                     <button id="tab-register" onclick="switchAuthTab('register')" class="py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition">
-                        Реєстрація (Бонус +300 грн)
+                        Реєстрація (+300 грн)
                     </button>
                 </div>
 
-                <!-- Кнопки OAuth (Google та Apple / iPhone) -->
+                <!-- Крок вибору Google / Apple ID або збереженого акаунта -->
                 <div id="oauth-step" class="space-y-3">
-                    <!-- Блок збережених акаунтів для швидкого повторного входу -->
                     <div id="saved-accounts-container" class="hidden space-y-2 mb-3">
                         <div class="text-[11px] uppercase tracking-wider text-amber-400 font-bold flex items-center gap-1.5">
                             <i data-lucide="user-check" class="w-3.5 h-3.5"></i>
-                            <span>Збережені акаунти на цьому пристрої:</span>
+                            <span>Збережені акаунти (вхід за паролем):</span>
                         </div>
                         <div id="saved-accounts-list" class="space-y-2"></div>
                         <div class="border-t border-white/10 my-2"></div>
                     </div>
 
-                    <button onclick="startOAuthFlow('google')" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm transition flex items-center justify-center gap-3 shadow-lg active:scale-[0.99]">
-                        <!-- SVG логотип Google -->
+                    <button type="button" onclick="startOAuthFlow('google')" class="w-full py-3.5 px-4 rounded-2xl bg-white hover:bg-zinc-100 text-zinc-900 font-bold text-sm transition flex items-center justify-center gap-3 shadow-lg active:scale-[0.99]">
                         <svg class="w-5 h-5" viewBox="0 0 24 24">
                             <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                             <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
@@ -436,43 +426,52 @@
                         <span id="google-btn-label">Продовжити через Google</span>
                     </button>
 
-                    <button onclick="startOAuthFlow('apple')" class="w-full py-3.5 px-4 rounded-2xl bg-black hover:bg-zinc-900 text-white border border-white/20 font-bold text-sm transition flex items-center justify-center gap-3 shadow-lg active:scale-[0.99]">
-                        <!-- SVG логотип Apple (iPhone) -->
+                    <button type="button" onclick="startOAuthFlow('apple')" class="w-full py-3.5 px-4 rounded-2xl bg-black hover:bg-zinc-900 text-white border border-white/20 font-bold text-sm transition flex items-center justify-center gap-3 shadow-lg active:scale-[0.99]">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
                             <path d="M17.05 20.28c-.98.95-2.05.8-3.08.35-1.09-.46-2.09-.48-3.24 0-1.44.62-2.2.44-3.06-.35C2.79 15.25 3.51 7.59 9.05 7.31c1.35.07 2.29.74 3.08.8 1.18-.24 2.31-.93 3.57-.84 1.51.12 2.65.72 3.4 1.8-3.12 1.87-2.38 5.98.48 7.13-.57 1.5-1.31 2.99-2.54 4.09l.01-.01zM12.03 7.25c-.15-2.23 1.66-4.07 3.74-4.25.29 2.58-2.34 4.5-3.74 4.25z"/>
                         </svg>
                         <span id="apple-btn-label">Увійти з Apple ID (iPhone)</span>
                     </button>
+                </div>
 
-                    <div class="relative py-3 flex items-center">
-                        <div class="flex-grow border-t border-white/10"></div>
-                        <span class="shrink mx-3 text-[11px] uppercase tracking-wider text-zinc-500">Що дає акаунт</span>
-                        <div class="flex-grow border-t border-white/10"></div>
-                    </div>
+                <!-- Форма ВХОДУ (пошта + пароль) -->
+                <div id="oauth-login-box" class="hidden space-y-4">
+                    <div class="p-4 rounded-2xl bg-dark-900 border border-white/15 text-center space-y-3">
+                        <div id="login-provider-badge" class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-white/10">G</div>
+                        <div>
+                            <h5 id="login-dialog-title" class="font-bold text-white text-sm">Вхід у створений акаунт</h5>
+                            <p class="text-xs text-zinc-400 mt-0.5">Введіть пошту та пароль від вашого профілю</p>
+                        </div>
 
-                    <div class="rounded-2xl bg-dark-900/90 border border-white/10 p-4 space-y-2.5 text-xs text-zinc-300">
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-amber-400">🎁</span>
-                            <span>Вітальний бонус <b>+300 грн</b> та <b>+3 банки огірків 🫙</b> при першій реєстрації</span>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-emerald-400">☁️</span>
-                            <span>Збереження VIP-підписок та куплених секретів дідів у хмарі</span>
-                        </div>
-                        <div class="flex items-center gap-2.5">
-                            <span class="text-sky-400">🛡️</span>
-                            <span>Face ID / Google Захист від раптової перевірки смартфону бабою Галею</span>
-                        </div>
+                        <form onsubmit="submitLoginForm(event)" class="space-y-3 text-left pt-2">
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Ваша пошта (Google / Apple ID)</label>
+                                <input id="login-email" type="email" required placeholder="ivan.petrenko@gmail.com" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Пароль від акаунта</label>
+                                <input id="login-password" type="password" required minlength="4" placeholder="Введіть ваш пароль" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+
+                            <div class="flex gap-2 pt-2">
+                                <button type="button" onclick="backToOAuthProviders()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-zinc-300 text-xs font-semibold transition">
+                                    Назад
+                                </button>
+                                <button type="submit" class="flex-1 py-2.5 px-4 rounded-xl gold-btn text-dark-950 font-extrabold text-xs sm:text-sm">
+                                    Увійти в акаунт
+                                </button>
+                            </div>
+                        </form>
                     </div>
                 </div>
 
-                <!-- Крок вибору / підтвердження облікового запису (імітація вікна Google / Apple Face ID) -->
+                <!-- Форма РЕЄСТРАЦІЇ (ім'я + пошта + пароль + аватар) -->
                 <div id="oauth-provider-box" class="hidden space-y-4">
                     <div class="p-4 rounded-2xl bg-dark-900 border border-white/15 text-center space-y-3">
-                        <div id="provider-icon-badge" class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-white/10"></div>
+                        <div id="provider-icon-badge" class="w-12 h-12 rounded-2xl mx-auto flex items-center justify-center text-2xl bg-white/10">G</div>
                         <div>
-                            <h5 id="provider-dialog-title" class="font-bold text-white text-sm">Підтвердження входу</h5>
-                            <p id="provider-dialog-sub" class="text-xs text-zinc-400 mt-0.5">Вкажіть ваші дані для створення профілю в OnlyDids</p>
+                            <h5 id="provider-dialog-title" class="font-bold text-white text-sm">Реєстрація нового члена клубу</h5>
+                            <p class="text-xs text-zinc-400 mt-0.5">Створіть посвідчення та отримайте +300 грн бонусу</p>
                         </div>
 
                         <form onsubmit="completeRegistration(event)" class="space-y-3 text-left pt-2">
@@ -483,6 +482,10 @@
                             <div>
                                 <label id="reg-email-label" class="block text-[11px] font-semibold text-zinc-400 mb-1">Пошта Google</label>
                                 <input id="reg-email" type="email" required placeholder="bohdan.karas@gmail.com" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
+                            </div>
+                            <div>
+                                <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Придумайте пароль (мін. 4 символи)</label>
+                                <input id="reg-password" type="password" required minlength="4" placeholder="••••••••" class="w-full bg-dark-800 border border-white/15 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-500">
                             </div>
                             <div>
                                 <label class="block text-[11px] font-semibold text-zinc-400 mb-1">Оберіть аватарку профілю</label>
@@ -500,7 +503,7 @@
                                     Назад
                                 </button>
                                 <button type="submit" id="complete-auth-btn" class="flex-1 py-2.5 px-4 rounded-xl gold-btn text-dark-950 font-extrabold text-xs sm:text-sm">
-                                    Підтвердити та увійти
+                                    Зареєструватися (+300 ₴)
                                 </button>
                             </div>
                         </form>
@@ -518,7 +521,7 @@
                             </div>
                             <p id="profile-card-email" class="text-xs text-zinc-400 truncate">user@gmail.com</p>
                             <p class="text-[11px] text-emerald-400 mt-1 flex items-center gap-1">
-                                <i data-lucide="cloud-check" class="w-3.5 h-3.5"></i> Прогрес синхронізовано у хмарі
+                                <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Профіль і пароль збережено
                             </p>
                         </div>
                     </div>
@@ -543,158 +546,33 @@
         </div>
     </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, GoogleAuthProvider, OAuthProvider, signInWithPopup, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // Ініціалізація Firebase для хмарної синхронізації акаунтів Google та Apple
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'onlydids-ua';
-        let fbAuth = null;
-        let fbDb = null;
-        let fbUser = null;
-
-        async function initFirebaseCloud() {
-            try {
-                if (typeof __firebase_config !== 'undefined' && __firebase_config) {
-                    const firebaseConfig = JSON.parse(__firebase_config);
-                    const app = initializeApp(firebaseConfig);
-                    fbAuth = getAuth(app);
-                    fbDb = getFirestore(app);
-
-                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                        await signInWithCustomToken(fbAuth, __initial_auth_token);
-                    } else {
-                        await signInAnonymously(fbAuth);
-                    }
-
-                    onAuthStateChanged(fbAuth, async (user) => {
-                        fbUser = user;
-                        if (user) {
-                            await loadCloudProfile();
-                        }
-                    });
-                }
-            } catch (err) {
-                console.debug('Cloud auth fallback mode active');
-            }
-        }
-
-        // Збереження профілю, підписок і балансу в Firestore
-        window.syncProfileToCloud = async function() {
-            if (!fbDb || !fbUser || !window.currentUserProfile) return;
-            try {
-                const profileRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'profile', 'account');
-                const subscribedIds = window.creators.filter(c => c.subscribed).map(c => c.id);
-                const unlockedPostIds = window.feedPosts.filter(p => p.unlocked).map(p => p.id);
-
-                await setDoc(profileRef, {
-                    ...window.currentUserProfile,
-                    balanceUAH: window.userBalanceUAH,
-                    jars: window.userJars,
-                    lastPensionClaimAt: window.lastPensionClaimAt || 0,
-                    subscribedIds,
-                    unlockedPostIds,
-                    updatedAt: Date.now()
-                });
-            } catch (e) {
-                console.debug('Sync skipped');
-            }
-        };
-
-        // Завантаження профілю з Firestore
-        async function loadCloudProfile() {
-            if (!fbDb || !fbUser) return;
-            try {
-                const profileRef = doc(fbDb, 'artifacts', appId, 'users', fbUser.uid, 'profile', 'account');
-                const snap = await getDoc(profileRef);
-                if (snap.exists()) {
-                    const data = snap.data();
-                    if (data.email && data.name) {
-                        window.currentUserProfile = {
-                            name: data.name,
-                            email: data.email,
-                            provider: data.provider || 'google',
-                            avatar: data.avatar || '😎'
-                        };
-                        if (typeof data.balanceUAH === 'number') window.userBalanceUAH = data.balanceUAH;
-                        if (typeof data.jars === 'number') window.userJars = data.jars;
-                        if (typeof data.lastPensionClaimAt === 'number') {
-                            window.lastPensionClaimAt = data.lastPensionClaimAt;
-                            window.updatePensionCooldownUI();
-                        }
-                        if (Array.isArray(data.subscribedIds)) {
-                            window.creators.forEach(c => {
-                                if (data.subscribedIds.includes(c.id)) c.subscribed = true;
-                            });
-                        }
-                        if (Array.isArray(data.unlockedPostIds)) {
-                            window.feedPosts.forEach(p => {
-                                if (data.unlockedPostIds.includes(p.id)) p.unlocked = true;
-                            });
-                        }
-                        window.updateWalletUI();
-                        window.updateAuthHeaderUI();
-                        window.renderCreators();
-                        window.renderFeedPosts();
-                    }
-                }
-            } catch (e) {
-                console.debug('Profile load skipped');
-            }
-        }
-
-        // Реальна спроба OAuth Popup (Google / Apple) з плавним переходом до підтвердження профілю
-        window.triggerNativeOAuth = async function(providerType) {
-            if (!fbAuth) return null;
-            try {
-                const provider = providerType === 'apple'
-                    ? new OAuthProvider('apple.com')
-                    : new GoogleAuthProvider();
-                const res = await signInWithPopup(fbAuth, provider);
-                if (res && res.user) {
-                    return {
-                        name: res.user.displayName || (providerType === 'apple' ? 'Власник iPhone' : 'Користувач Google'),
-                        email: res.user.email || (providerType === 'apple' ? 'user@icloud.com' : 'user@gmail.com'),
-                        provider: providerType
-                    };
-                }
-            } catch (e) {
-                // Якщо середовище iframe блокує спливаюче вікно провайдера — повертаємо null для інтерактивної форми
-                return null;
-            }
-            return null;
-        };
-
-        initFirebaseCloud();
-    </script>
-
     <script>
-        // Стан додатку (на початку без грошей та банок)
+        // ==========================================
+        // СТАН ДОДАТКУ ТА LOCALSTORAGE
+        // ==========================================
+        const STORAGE_KEY_ACCOUNTS = 'onlydids_accounts_v2';
+        const STORAGE_KEY_ACTIVE_EMAIL = 'onlydids_active_email_v2';
+        const PENSION_COOLDOWN_MS = 60 * 60 * 1000;
+
         window.userBalanceUAH = 0;
         window.userJars = 0;
         let totalDonated = 84950;
+        let selectedDonateAmount = 50;
         let currentCategory = 'all';
         let activeCreatorId = null;
         let isChatGenerating = false;
-
-        // Кулдаун на пенсію (1 година = 3600000 мс)
-        const PENSION_COOLDOWN_MS = 60 * 60 * 1000;
         window.lastPensionClaimAt = 0;
 
-        // Стан авторизації користувача та реєстр збережених акаунтів
         window.currentUserProfile = null;
         window.savedAccounts = {};
-        let selectedAuthTab = 'register';
+        let selectedAuthTab = 'login';
         let selectedOAuthProvider = 'google';
         let selectedRegAvatar = '😎';
-        let hasReceivedWelcomeBonus = false;
 
-        // Збереження історії переписки окремо для кожного діда
         const chatHistories = {};
         const chatApiHistories = {};
 
-        // База даних топ-креаторів (Дідусів) із детальними персонами для AI
+        // База даних топ-креаторів (Дідусів)
         window.creators = [
             {
                 id: 'petro',
@@ -704,16 +582,15 @@
                 categoryLabel: '🎣 Риболовля',
                 avatar: '👴',
                 badge: 'Майстер поплавка',
-                subscribers: '4 820',
                 postsCount: 148,
                 priceUAH: 50,
                 priceJars: 1,
                 subscribed: false,
                 bio: '45 років на Дніпрі. Знаю, на що клює лящ у повний місяць, поки ти спиш.',
                 previewTitle: 'Секретна точка №4 на стариці + склад прикормки',
-                secretText: 'Координати: 48.4647° N, 35.0461° E (біля затопленої верби). Прикормка: 1 кг пшона, 200 г смаженого насіння соняшника, 3 краплі анісової олії та секретний інгредієнт — тертий халвичний батончик. Ловити строго на світанку з 04:15 до 06:30!',
-                secretVisual: `<div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-mono">📍 GPS ТОЧКА РОЗБЛОКОВАНА: Затока «Тиха», глибина 3.8 м</div>`,
-                personaPrompt: 'Ти — Дід Петро «Карась», 68-річний досвідчений рибалка з Дніпра. Говориш колоритною українською мовою, з гумором, згадуєш риболовлю на світанку, поплавок, лящів, тиск і прогнози погоди по суглобах. Відповідай по суті, жваво, 2-4 речення.'
+                secretText: 'Координати: 48.4647° N, 35.0461° E (біля затопленої верби). Прикормка: 1 кг пшона, 200 г смаженого насіння соняшника, 3 краплі анісової олії та тертий халвичний батончик. Ловити строго на світанку з 04:15 до 06:30!',
+                secretVisual: '<div class="p-3 rounded-xl bg-emerald-950/60 border border-emerald-500/30 text-emerald-300 text-xs font-mono">📍 GPS ТОЧКА РОЗБЛОКОВАНА: Затока «Тиха», глибина 3.8 м</div>',
+                personaPrompt: 'Ти — Дід Петро «Карась», 68-річний досвідчений рибалка з Дніпра. Говориш колоритною українською мовою, з гумором, згадуєш риболовлю на світанку, поплавок, лящів, тиск і прогнози погоди по суглобах. Відповідай жваво, 2-4 речення.'
             },
             {
                 id: 'mykola',
@@ -723,7 +600,6 @@
                 categoryLabel: '🔧 Гараж',
                 avatar: '👨‍🔧',
                 badge: 'Бог компресії',
-                subscribers: '6 190',
                 postsCount: 215,
                 priceUAH: 70,
                 priceJars: 2,
@@ -731,8 +607,8 @@
                 bio: 'Перебираю двигун ВАЗ-2106 із заплющеними очима. Лікую стукіт у підвісці по телефону.',
                 previewTitle: 'Налаштування жиклерів для витрати 5.5 л на 100 км',
                 secretText: 'Перша камера: паливний жиклер 107.5, повітряний 150. Друга камера: паливний 162, повітряний 170. Рівень палива в поплавковій камері виставити рівно на 6.5 мм від прокладки. Холостий хід крутити до стійкого шепоту мотора!',
-                secretVisual: `<div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-300 text-xs font-mono">⚙️ КРЕСЛЕННЯ ОЗОН-2107 РОЗБЛОКОВАНО</div>`,
-                personaPrompt: 'Ти — Дід Микола «Карбюратор», 72-річний легендарний гаражний майстер. Обожнюєш старі авто, карбюратори, солідол і запах бензину. Вважаєш, що сучасні машини роблять з фольги та пластику. Відповідай по-діловому, з гаражним гумором, українською мовою, 2-4 речення.'
+                secretVisual: '<div class="p-3 rounded-xl bg-amber-950/60 border border-amber-500/30 text-amber-300 text-xs font-mono">⚙️ КРЕСЛЕННЯ ОЗОН-2107 РОЗБЛОКОВАНО</div>',
+                personaPrompt: 'Ти — Дід Микола «Карбюратор», 72-річний гаражний майстер. Обожнюєш старі авто, карбюратори, солідол і запах бензину. Відповідай по-діловому, з гаражним гумором, українською мовою, 2-4 речення.'
             },
             {
                 id: 'vasyl',
@@ -742,16 +618,15 @@
                 categoryLabel: '🥒 Дача і закрутки',
                 avatar: '🧑‍🌾',
                 badge: 'Золота банка',
-                subscribers: '5 340',
                 postsCount: 192,
                 priceUAH: 60,
                 priceJars: 1,
                 subscribed: false,
                 bio: 'Мої хрусткі огірки вносять у спадок. Секретні настоянки та місячний календар посадки.',
-                previewTitle: 'Рецепт легендарної «Хреновухи 70+» на бджолиному підморі',
-                secretText: 'На 3 літри чистого продукту: 120 г свіжого кореня хрону (нарізати тонкими смужками, не терти!), 2 ст. ложки гречаного меду, цедра половини лимона, 3 горошини духмяного перцю. Настоювати 7 днів у темному погребі, щодня збовтуючи!',
-                secretVisual: `<div class="p-3 rounded-xl bg-lime-950/60 border border-lime-500/30 text-lime-300 text-xs font-mono">🫙 ЗАКРИТИЙ РЕЦЕПТ ПОГРЕБА №1 РОЗБЛОКОВАНО</div>`,
-                personaPrompt: 'Ти — Дід Василь «Хреновуха», 70-річний король дачі, погреба та закруток. Говориш соковитою українською мовою про огірочки, помідори, хрін, медок і правильну закуску. Відповідай гостинно, з гумором, 2-4 речення.'
+                previewTitle: 'Рецепт легендарної «Хреновухи 70+» на гречаному меду',
+                secretText: 'На 3 літри чистого продукту: 120 г свіжого кореня хрону (нарізати тонкими смужками), 2 ст. ложки гречаного меду, цедра половини лимона, 3 горошини духмяного перцю. Настоювати 7 днів у темному погребі!',
+                secretVisual: '<div class="p-3 rounded-xl bg-lime-950/60 border border-lime-500/30 text-lime-300 text-xs font-mono">🫙 ЗАКРИТИЙ РЕЦЕПТ ПОГРЕБА №1 РОЗБЛОКОВАНО</div>',
+                personaPrompt: 'Ти — Дід Василь «Хреновуха», 70-річний король дачі, погреба та закруток. Говориш соковитою українською мовою про огірочки, помідори, хрін, медок і правильну закуску. Відповідай гостинно, 2-4 речення.'
             },
             {
                 id: 'stepan',
@@ -761,35 +636,33 @@
                 categoryLabel: '♟️ Шахи',
                 avatar: '🧙‍♂️',
                 badge: 'Чемпіон парку',
-                subscribers: '3 410',
                 postsCount: 98,
                 priceUAH: 45,
                 priceJars: 1,
                 subscribed: false,
-                bio: '40 років не програвав у парку Шевченка. Знаю, як поставити мат у 6 ходів навіть з закритими очима.',
+                bio: '40 років не програвав у парку Шевченка. Знаю, як поставити мат у 6 ходів із заплющеними очима.',
                 previewTitle: 'Заборонений «Парковий гамбіт» проти любителів e2-e4',
-                secretText: '1. e4 e5 2. Кf3 Кc6 3. Сc4 Кd4?! Якщо суперник жадібно б’є 4. Кxe5??, граємо 4... Фg5! 5. Кxf7 Фxg2 6. Тf1 Фxe4+ 7. Сe2 Кf3# — красивий спертий мат на 7-му ході. Перевірено на трьох поколіннях!',
-                secretVisual: `<div class="p-3 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-mono">♟️ ПАРТІЯ РОЗБЛОКОВАНА: Мат на 7-му ході</div>`,
-                personaPrompt: 'Ти — Гросмейстер Степан, 75-річний шаховий король парку. Говориш інтелігентною, трохи іронічною українською мовою, використовуєш шахові терміни (гамбіт, цугцванг, ендшпіль). Відповідай влучно, 2-4 речення.'
+                secretText: '1. e4 e5 2. Кf3 Кc6 3. Сc4 Кd4?! Якщо суперник жадібно б’є 4. Кxe5??, граємо 4... Фg5! 5. Кxf7 Фxg2 6. Тf1 Фxe4+ 7. Сe2 Кf3# — красивий спертий мат на 7-му ході!',
+                secretVisual: '<div class="p-3 rounded-xl bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs font-mono">♟️ ПАРТІЯ РОЗБЛОКОВАНА: Мат на 7-му ході</div>',
+                personaPrompt: 'Ти — Гросмейстер Степан, 75-річний шаховий король парку. Говориш інтелігентною, трохи іронічною українською мовою, використовуєш шахові терміни. Відповідай влучно, 2-4 речення.'
             },
             {
                 id: 'hryhorii',
                 name: 'Дід Григорій «Аналітик»',
                 tag: '@hryhorii_lavochka',
                 category: 'bench',
-                categoryLabel: '🪑 Політика на лавочці',
+                categoryLabel: '🪑 Лавочка',
                 avatar: '🧓',
                 badge: 'Голова під’їзду',
-                subscribers: '7 905',
                 postsCount: 340,
                 priceUAH: 40,
                 priceJars: 1,
                 subscribed: false,
                 bio: 'Знаю все про тарифи, сусідів з 4-го поверху і світову економіку ще до новин по телевізору.',
                 previewTitle: 'Секретне досьє: хто насправді паркується на газоні',
-                secretText: 'Оперативне спостереження з 3-го поверху: сріблястий кросовер заїжджає о 22:15, коли світло у дворі приглушене. Номер записано в зошит у клітинку, заява в ОСББ вже підписана трьома під’їздами!',
-                secretVisual: `<div class="p-3 rounded-xl bg-sky-950/60 border border-sky-500/30 text-sky-300 text-xs font-mono">📋 ПРОТОКОЛ ЛАВОЧКИ №12 РОЗБЛОКОВАНО</div>`,
-                personaPrompt: 'Ти — Дід Григорій «Аналітик», 74-річний головний експерт з лавочки біля під’їзду. Знаєш усе про комуналку, ціни на гречку, сусідів і світові змови. Говориш емоційно, з народною мудрістю українською мовою, 2-4 речення.'
+                secretText: 'Оперативне спостереження з 3-го поверху: сріблястий кросовер заїжджає о 22:15. Номер записано в зошит у клітинку, заява в ОСББ вже підписана трьома під’їздами!',
+                secretVisual: '<div class="p-3 rounded-xl bg-sky-950/60 border border-sky-500/30 text-sky-300 text-xs font-mono">📋 ПРОТОКОЛ ЛАВОЧКИ №12 РОЗБЛОКОВАНО</div>',
+                personaPrompt: 'Ти — Дід Григорій «Аналітик», 74-річний головний експерт з лавочки біля під’їзду. Знаєш усе про комуналку, ціни на гречку і сусідів. Говориш емоційно, українською мовою, 2-4 речення.'
             },
             {
                 id: 'taras',
@@ -799,20 +672,19 @@
                 categoryLabel: '🥒 Дача і закрутки',
                 avatar: '🤠',
                 badge: 'Повелитель вуликів',
-                subscribers: '4 115',
                 postsCount: 127,
                 priceUAH: 55,
                 priceJars: 1,
                 subscribed: false,
                 bio: 'Мій мед лікує навіть лінь. Розповідаю, як відрізнити справжній травневий мед від цукрового сиропу.',
                 previewTitle: 'Тест на справжній мед за 15 секунд без лабораторії',
-                secretText: 'Капніть краплю меду на звичайний аркуш паперу: якщо навколо не з’являється волога пляма і мед тримає форму купола навіть через 10 хвилин — продукт 100% натуральний. А ще справжній мед завжди трохи дере в горлі!',
-                secretVisual: `<div class="p-3 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 text-xs font-mono">🍯 СЕКРЕТ ПАСІЧНИКА РОЗБЛОКОВАНО</div>`,
-                personaPrompt: 'Ти — Дід Тарас «Бджоляр», 71-річний пасічник із 40-річним стажем. Говориш спокійною, мудрою, теплою українською мовою про бджіл, вулики, травневий мед, прополіс і гармонію з природою. Вважаєш, що бджоли розумніші за багатьох начальників. Відповідай душевно, 2-4 речення.'
+                secretText: 'Капніть краплю меду на аркуш паперу: якщо навколо не з’являється волога пляма і мед тримає форму купола 10 хвилин — продукт 100% натуральний!',
+                secretVisual: '<div class="p-3 rounded-xl bg-yellow-950/60 border border-yellow-500/30 text-yellow-300 text-xs font-mono">🍯 СЕКРЕТ ПАСІЧНИКА РОЗБЛОКОВАНО</div>',
+                personaPrompt: 'Ти — Дід Тарас «Бджоляр», 71-річний пасічник. Говориш спокійною, мудрою, теплою українською мовою про бджіл, вулики, мед і гармонію з природою. Відповідай душевно, 2-4 речення.'
             }
         ];
 
-        // Велика стрічка платного ексклюзивного контенту (Pay-Per-View)
+        // Платні пости Pay-Per-View
         window.feedPosts = [
             {
                 id: 'post-1',
@@ -826,7 +698,7 @@
                 priceUAH: 45,
                 priceJars: 1,
                 unlocked: false,
-                secretBody: 'Заходиш від старої водокачки 140 метрів на південь вздовж стіни очерету до одинокого сухого дерева. Кидати снасть строго на бровку 4.5 метра о 03:50 ранку. Насадка: 5 великих виповзків + підсадка шматочка смаженої на вогнищі жаб’ячої лапки.'
+                secretBody: 'Заходиш від старої водокачки 140 метрів на південь вздовж стіни очерету до одинокого сухого дерева. Кидати снасть строго на бровку 4.5 метра о 03:50 ранку. Насадка: 5 великих виповзків!'
             },
             {
                 id: 'post-2',
@@ -840,7 +712,7 @@
                 priceUAH: 65,
                 priceJars: 2,
                 unlocked: false,
-                secretBody: 'Змішуємо 100 мл гасу, 100 мл ацетону та 50 мл трансмісійного мастила. Викручуємо свічки на гарячому моторі (70°C), заливаємо по 50 мл у кожен циліндр і наживляємо свічки назад на 12 годин. Вранці прокручуємо стартером без свічок із ганчіркою зверху, міняємо масло — компресія повертається з того світу!'
+                secretBody: 'Змішуємо 100 мл гасу, 100 мл ацетону та 50 мл трансмісійного мастила. Викручуємо свічки на гарячому моторі (70°C), заливаємо по 50 мл у кожен циліндр на 12 годин, вранці продуваємо стартером без свічок і міняємо масло!'
             },
             {
                 id: 'post-3',
@@ -854,7 +726,7 @@
                 priceUAH: 35,
                 priceJars: 1,
                 unlocked: false,
-                secretBody: 'Головна помилка — йодована або «Екстра» сіль! Тільки кам’яна сіль великого помелу (рівно 60 г на 3-літрову банку). І обов’язково 2 листки дуба або вишні на дно — дубильні речовини тримають хрускіт до самої весни!'
+                secretBody: 'Головна помилка — йодована або «Екстра» сіль! Тільки кам’яна сіль великого помелу (рівно 60 г на 3-літрову банку) та 2 листки дуба або вишні на дно для хрускоту до самої весни!'
             },
             {
                 id: 'post-4',
@@ -868,11 +740,73 @@
                 priceUAH: 30,
                 priceJars: 1,
                 unlocked: false,
-                secretBody: 'Картоплю брати мішками треба вже у цю суботу на оптовому з 06:00 до 07:30 — далі піде вгору на 4 грн. Гречку не чіпати, запасів у людей ще з минулого року вистачає. А якщо кіт Барсик спить носом у батарею — готуйте теплі шкарпетки на вівторок!'
+                secretBody: 'Картоплю брати мішками треба вже у цю суботу на оптовому з 06:00 до 07:30 — далі піде вгору на 4 грн. Гречку не чіпати, запасів у людей вистачає!'
             }
         ];
 
-        // Відображення спливаючого повідомлення (Toast)
+        // Завантаження та збереження бази акаунтів у localStorage
+        function loadLocalStorageState() {
+            try {
+                const rawAccounts = localStorage.getItem(STORAGE_KEY_ACCOUNTS);
+                if (rawAccounts) {
+                    window.savedAccounts = JSON.parse(rawAccounts) || {};
+                }
+                const activeEmail = localStorage.getItem(STORAGE_KEY_ACTIVE_EMAIL);
+                if (activeEmail && window.savedAccounts[activeEmail]) {
+                    applyAccountToState(window.savedAccounts[activeEmail]);
+                }
+            } catch (e) {
+                console.warn('LocalStorage недоступний');
+            }
+        }
+
+        function persistLocalStorageState() {
+            try {
+                localStorage.setItem(STORAGE_KEY_ACCOUNTS, JSON.stringify(window.savedAccounts));
+                if (window.currentUserProfile && window.currentUserProfile.email) {
+                    localStorage.setItem(STORAGE_KEY_ACTIVE_EMAIL, window.currentUserProfile.email);
+                } else {
+                    localStorage.removeItem(STORAGE_KEY_ACTIVE_EMAIL);
+                }
+            } catch (e) {
+                console.warn('Помилка збереження у LocalStorage');
+            }
+        }
+
+        function applyAccountToState(acc) {
+            window.currentUserProfile = {
+                name: acc.name,
+                email: acc.email,
+                password: acc.password || '',
+                provider: acc.provider || 'google',
+                avatar: acc.avatar || '😎'
+            };
+            window.userBalanceUAH = Number(acc.balanceUAH) || 0;
+            window.userJars = Number(acc.jars) || 0;
+            window.lastPensionClaimAt = Number(acc.lastPensionClaimAt) || 0;
+
+            const subIds = Array.isArray(acc.subscribedIds) ? acc.subscribedIds : [];
+            const postIds = Array.isArray(acc.unlockedPostIds) ? acc.unlockedPostIds : [];
+
+            window.creators.forEach(c => { c.subscribed = subIds.includes(c.id); });
+            window.feedPosts.forEach(p => { p.unlocked = postIds.includes(p.id); });
+        }
+
+        function saveAccountState() {
+            if (window.currentUserProfile && window.currentUserProfile.email) {
+                window.savedAccounts[window.currentUserProfile.email] = {
+                    ...window.currentUserProfile,
+                    balanceUAH: window.userBalanceUAH,
+                    jars: window.userJars,
+                    lastPensionClaimAt: window.lastPensionClaimAt || 0,
+                    subscribedIds: window.creators.filter(c => c.subscribed).map(c => c.id),
+                    unlockedPostIds: window.feedPosts.filter(p => p.unlocked).map(p => p.id)
+                };
+            }
+            persistLocalStorageState();
+        }
+
+        // Toast-сповіщення замість alert()
         function showToast(message, type = 'info') {
             const container = document.getElementById('toast-container');
             if (!container) return;
@@ -888,9 +822,7 @@
             toast.innerHTML = `<span>${message}</span>`;
             container.appendChild(toast);
 
-            requestAnimationFrame(() => {
-                toast.classList.remove('translate-y-2', 'opacity-0');
-            });
+            requestAnimationFrame(() => toast.classList.remove('translate-y-2', 'opacity-0'));
 
             setTimeout(() => {
                 toast.classList.add('opacity-0', 'translate-y-2');
@@ -898,7 +830,6 @@
             }, 3400);
         }
 
-        // Оновлення відображення гаманця
         window.updateWalletUI = function() {
             const uahEl = document.getElementById('user-uah');
             const jarsEl = document.getElementById('user-jars');
@@ -906,7 +837,6 @@
             if (jarsEl) jarsEl.textContent = `${window.userJars} 🫙`;
         };
 
-        // Форматування залишку часу кулдауну пенсії
         function formatCooldownTime(ms) {
             const totalSec = Math.max(0, Math.ceil(ms / 1000));
             const mins = Math.floor(totalSec / 60);
@@ -914,7 +844,6 @@
             return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
         }
 
-        // Оновлення стану кнопки «Пенсія» (лише після реєстрації + годинний КД)
         window.updatePensionCooldownUI = function() {
             const btn = document.getElementById('pension-btn');
             const label = document.getElementById('pension-btn-label');
@@ -922,26 +851,19 @@
             if (!btn || !label) return;
 
             if (!window.currentUserProfile) {
-                btn.title = 'Пенсія доступна лише після реєстрації / входу';
                 label.textContent = 'Пенсія (Вхід)';
                 if (icon) icon.setAttribute('data-lucide', 'lock');
-                btn.classList.remove('opacity-60');
+                btn.classList.remove('opacity-75');
                 if (window.lucide) lucide.createIcons();
                 return;
             }
 
-            const now = Date.now();
-            const elapsed = now - (window.lastPensionClaimAt || 0);
-            const remaining = PENSION_COOLDOWN_MS - elapsed;
-
+            const remaining = PENSION_COOLDOWN_MS - (Date.now() - (window.lastPensionClaimAt || 0));
             if (remaining > 0) {
-                const timerText = formatCooldownTime(remaining);
-                btn.title = `Наступна пенсія через ${timerText}`;
-                label.textContent = timerText;
+                label.textContent = formatCooldownTime(remaining);
                 if (icon) icon.setAttribute('data-lucide', 'clock');
                 btn.classList.add('opacity-75');
             } else {
-                btn.title = 'Отримати надбавку до пенсії (+200 грн та +2 🫙)';
                 label.textContent = 'Пенсія +200';
                 if (icon) icon.setAttribute('data-lucide', 'coins');
                 btn.classList.remove('opacity-75');
@@ -949,10 +871,9 @@
             if (window.lucide) lucide.createIcons();
         };
 
-        // Нарахування пенсії (доступно тільки авторизованим користувачам із КД 1 година)
         window.addPension = function() {
             if (!window.currentUserProfile) {
-                showToast('🔒 Пенсія видається лише зареєстрованим членам клубу! Увійдіть через Google або iPhone.', 'info');
+                showToast('🔒 Пенсія видається лише зареєстрованим членам клубу! Увійдіть у профіль.', 'info');
                 openAuthModal();
                 return;
             }
@@ -960,40 +881,24 @@
             const now = Date.now();
             const elapsed = now - (window.lastPensionClaimAt || 0);
             if (elapsed < PENSION_COOLDOWN_MS) {
-                const left = formatCooldownTime(PENSION_COOLDOWN_MS - elapsed);
-                showToast(`⏳ Пенсійний фонд на обіді! Наступна виплата через ${left}.`, 'error');
+                showToast(`⏳ Наступна виплата пенсії через ${formatCooldownTime(PENSION_COOLDOWN_MS - elapsed)}.`, 'error');
                 return;
             }
 
             window.userBalanceUAH += 200;
             window.userJars += 2;
             window.lastPensionClaimAt = now;
-
-            // Зберігаємо оновлений баланс і час пенсії в реєстр акаунта
-            if (window.currentUserProfile && window.currentUserProfile.email) {
-                window.savedAccounts[window.currentUserProfile.email] = {
-                    ...window.savedAccounts[window.currentUserProfile.email],
-                    ...window.currentUserProfile,
-                    balanceUAH: window.userBalanceUAH,
-                    jars: window.userJars,
-                    lastPensionClaimAt: window.lastPensionClaimAt,
-                    subscribedIds: window.creators.filter(c => c.subscribed).map(c => c.id),
-                    unlockedPostIds: window.feedPosts.filter(p => p.unlocked).map(p => p.id)
-                };
-            }
-
+            saveAccountState();
             window.updateWalletUI();
             window.updatePensionCooldownUI();
-            if (window.syncProfileToCloud) window.syncProfileToCloud();
             showToast('👴 Пенсію нараховано: +200 грн та +2 банки огірків 🫙!', 'success');
         };
 
-        // Копіювання картки донату у буфер обміну
+        // Робочий функціонал донату на картку 4441 1110 1485 6615
         window.copyDonateCard = function(e) {
             if (e) e.stopPropagation();
-            const cardNumber = '4441111014856615';
             const tempInput = document.createElement('input');
-            tempInput.value = cardNumber;
+            tempInput.value = '4441111014856615';
             document.body.appendChild(tempInput);
             tempInput.select();
             try {
@@ -1005,17 +910,80 @@
             document.body.removeChild(tempInput);
         };
 
-        // Клік по кнопці-посиланню «Задонатити» в шапці
-        window.handleHeaderDonateClick = function(e) {
+        window.handleDonateHeaderClick = function(e) {
+            if (e) e.preventDefault();
+            window.openDonateModal();
+        };
+
+        window.openDonateModal = function() {
             window.copyDonateCard();
+            const receipt = document.getElementById('donate-success-receipt');
+            if (receipt) receipt.classList.add('hidden');
             const modal = document.getElementById('donate-modal');
             if (modal) {
                 modal.classList.remove('hidden');
                 modal.classList.add('flex');
+                if (window.lucide) lucide.createIcons();
             }
         };
 
-        // Універсальне закриття модальних вікон
+        window.selectDonateAmount = function(amount, btn) {
+            selectedDonateAmount = amount;
+            const customInput = document.getElementById('custom-donate-input');
+            if (customInput) customInput.value = amount;
+            document.querySelectorAll('.donate-amt-btn').forEach(b => {
+                b.className = 'donate-amt-btn py-2 rounded-xl bg-dark-800 border border-white/10 text-zinc-300 hover:border-white/30 font-bold text-xs transition';
+            });
+            if (btn) {
+                btn.className = 'donate-amt-btn py-2 rounded-xl bg-amber-500/20 border border-amber-500 text-amber-300 font-bold text-xs transition';
+            }
+            updateDonateButtonsUI(amount);
+        };
+
+        window.onCustomDonateInput = function(val) {
+            const parsed = Math.max(1, parseInt(val, 10) || 50);
+            selectedDonateAmount = parsed;
+            document.querySelectorAll('.donate-amt-btn').forEach(b => {
+                b.className = 'donate-amt-btn py-2 rounded-xl bg-dark-800 border border-white/10 text-zinc-300 hover:border-white/30 font-bold text-xs transition';
+            });
+            updateDonateButtonsUI(parsed);
+        };
+
+        function updateDonateButtonsUI(amount) {
+            const gpayBadge = document.getElementById('gpay-amount-badge');
+            if (gpayBadge) gpayBadge.textContent = `${amount} ₴`;
+        }
+
+        window.handleDirectBankDonate = function() {
+            const amount = Math.max(1, Number(selectedDonateAmount) || 50);
+            window.copyDonateCard();
+            showToast(`💳 Картку 4441 1110 1485 6615 скопійовано! Вставте її в Приват24 (сума: ${amount} грн).`, 'info');
+        };
+
+        window.handleMonobankDonate = function(e) {
+            if (e) e.preventDefault();
+            const amount = Math.max(1, Number(selectedDonateAmount) || 50);
+            window.copyDonateCard();
+            showToast(`🐾 Картку 4441 1110 1485 6615 скопійовано! Відкрийте додаток Monobank → Переказати на картку (${amount} грн).`, 'success');
+            window.open('https://www.monobank.ua/', '_blank', 'noopener,noreferrer');
+        };
+
+        window.confirmClubDonate = function() {
+            const amount = Math.max(1, Number(selectedDonateAmount) || 50);
+            totalDonated += amount;
+            const globalEl = document.getElementById('global-donates');
+            if (globalEl) globalEl.textContent = `${totalDonated.toLocaleString('uk-UA')} грн`;
+
+            const receipt = document.getElementById('donate-success-receipt');
+            const receiptText = document.getElementById('donate-receipt-text');
+            if (receipt && receiptText) {
+                receiptText.textContent = `Дякуємо за підтримку! Сума: ${amount} грн • Картка отримувача: 4441 1110 1485 6615`;
+                receipt.classList.remove('hidden');
+            }
+            if (window.lucide) lucide.createIcons();
+            showToast(`💛 Дякуємо! Донат ${amount} грн додано до фонду дідів!`, 'success');
+        };
+
         window.closeModal = function(modalId) {
             const modal = document.getElementById(modalId);
             if (modal) {
@@ -1024,76 +992,78 @@
             }
         };
 
-        // Рендер карток топ-креаторів
-        window.renderCreators = function() {
+        // ==========================================
+        // РЕНДЕРИНГ КРЕАТОРІВ ТА ПЛАТНОЇ СТРІЧКИ
+        // ==========================================
+        window.renderCreators = function(category = currentCategory) {
+            currentCategory = category;
             const grid = document.getElementById('creators-grid');
             if (!grid) return;
 
-            const filtered = currentCategory === 'all'
+            const filtered = category === 'all'
                 ? window.creators
-                : window.creators.filter(c => c.category === currentCategory);
+                : window.creators.filter(c => c.category === category);
 
-            grid.innerHTML = filtered.map(creator => `
-                <article class="glass-card rounded-3xl p-6 flex flex-col justify-between border border-white/10 hover:border-amber-500/40 transition-all duration-300 group">
-                    <div>
-                        <div class="flex items-start justify-between gap-3 mb-4">
+            grid.innerHTML = filtered.map(c => `
+                <article class="glass-card border ${c.subscribed ? 'border-emerald-500/40' : 'border-white/10'} rounded-3xl p-6 flex flex-col justify-between gap-5 shadow-xl transition hover:border-amber-500/40">
+                    <div class="space-y-4">
+                        <div class="flex items-start justify-between gap-3">
                             <div class="flex items-center gap-3.5">
-                                <div class="w-14 h-14 rounded-2xl bg-dark-800 border border-white/10 flex items-center justify-center text-3xl group-hover:scale-105 transition-transform">
-                                    ${creator.avatar}
-                                </div>
+                                <div class="w-14 h-14 rounded-2xl bg-dark-800 border border-white/10 flex items-center justify-center text-3xl shadow-inner">${c.avatar}</div>
                                 <div>
-                                    <h3 class="font-extrabold text-white text-lg leading-tight">${creator.name}</h3>
-                                    <div class="text-xs text-zinc-400">${creator.tag}</div>
-                                    <span class="inline-block mt-1 text-[11px] px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/25 font-semibold">
-                                        ${creator.badge}
-                                    </span>
+                                    <h3 class="font-extrabold text-white text-base leading-tight">${c.name}</h3>
+                                    <div class="text-xs text-zinc-400 mt-0.5">${c.tag} • ${c.postsCount} постів</div>
+                                    <span class="inline-block mt-1.5 text-[10px] px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">${c.badge}</span>
                                 </div>
                             </div>
-                            <span class="text-xs px-2.5 py-1 rounded-xl bg-white/5 text-zinc-300 font-medium">
-                                ${creator.categoryLabel}
-                            </span>
                         </div>
 
-                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed mb-4">
-                            ${creator.bio}
-                        </p>
+                        <p class="text-xs sm:text-sm text-zinc-300 leading-relaxed">${c.bio}</p>
 
-                        <!-- Прев'ю закритого посту -->
-                        <div onclick="openContentModal('${creator.id}')" class="cursor-pointer rounded-2xl bg-dark-900/90 border border-white/10 hover:border-amber-500/40 p-4 mb-5 transition relative overflow-hidden">
-                            <div class="flex items-center justify-between text-[11px] text-amber-400 font-bold mb-1.5">
-                                <span>${creator.subscribed ? '🔓 ВІДКРИТИЙ СЕКРЕТ' : '🔒 ЕКСКЛЮЗИВ ПІДПИСНИКІВ'}</span>
-                                <span>${creator.postsCount} постів</span>
+                        <!-- Ексклюзивний пост креатора -->
+                        <div class="p-4 rounded-2xl bg-dark-900/90 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between text-[11px] font-bold">
+                                <span class="text-amber-400">${c.categoryLabel}</span>
+                                <span class="${c.subscribed ? 'text-emerald-400' : 'text-zinc-500'}">${c.subscribed ? '🔓 ВІДКРИТО' : '🔒 ЛИШЕ ДЛЯ VIP'}</span>
                             </div>
-                            <div class="text-xs sm:text-sm font-bold text-white mb-2">${creator.previewTitle}</div>
-                            <div class="${creator.subscribed ? '' : 'blur-content'} text-xs text-zinc-300 line-clamp-2">
-                                ${creator.secretText}
-                            </div>
+                            <div class="font-bold text-white text-xs sm:text-sm">${c.previewTitle}</div>
+                            ${c.subscribed
+                                ? `<div class="space-y-2 pt-1">${c.secretVisual}<p class="text-xs text-zinc-300 leading-relaxed">${c.secretText}</p></div>`
+                                : `<div class="relative overflow-hidden rounded-xl p-3 bg-dark-800/70 border border-white/5 select-none">
+                                     <p class="text-xs text-zinc-400 blur-sm">${c.secretText}</p>
+                                     <div class="absolute inset-0 flex items-center justify-center bg-black/40">
+                                         <span class="text-[11px] font-extrabold text-amber-300 flex items-center gap-1"><i data-lucide="lock" class="w-3.5 h-3.5"></i> Оформіть підписку нижче</span>
+                                     </div>
+                                   </div>`
+                            }
                         </div>
                     </div>
 
-                    <div class="space-y-2.5">
-                        ${creator.subscribed ? `
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="openContentModal('${creator.id}')" class="py-2.5 px-3 rounded-2xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition flex items-center justify-center gap-1.5">
-                                    <i data-lucide="unlock" class="w-3.5 h-3.5"></i> Читати секрет
-                                </button>
-                                <button onclick="openChatModal('${creator.id}')" class="py-2.5 px-3 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
-                                    <i data-lucide="message-circle" class="w-3.5 h-3.5"></i> Чат з дідом
-                                </button>
-                            </div>
-                        ` : `
-                            <div class="grid grid-cols-2 gap-2">
-                                <button onclick="subscribeCreator('${creator.id}', 'uah')" class="py-2.5 px-3 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs transition">
-                                    VIP за ${creator.priceUAH} грн
-                                </button>
-                                <button onclick="subscribeCreator('${creator.id}', 'jars')" class="py-2.5 px-3 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs transition">
-                                    За ${creator.priceJars} 🫙
-                                </button>
-                            </div>
-                            <button onclick="openChatModal('${creator.id}')" class="w-full py-2 px-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-semibold text-xs transition flex items-center justify-center gap-1.5">
-                                <i data-lucide="message-square" class="w-3.5 h-3.5 text-amber-400"></i> Написати діду в особисті (AI)
-                            </button>
-                        `}
+                    <div class="space-y-2 pt-2 border-t border-white/10">
+                        ${c.subscribed
+                            ? `<div class="grid grid-cols-2 gap-2">
+                                 <button onclick="openCreatorSecret('${c.id}')" class="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 transition">
+                                     <i data-lucide="eye" class="w-4 h-4"></i>
+                                     <span>Читати секрет</span>
+                                 </button>
+                                 <button onclick="openChatModal('${c.id}')" class="py-2.5 px-3 rounded-xl gold-btn text-dark-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
+                                     <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                     <span>Чат з дідом</span>
+                                 </button>
+                               </div>`
+                            : `<div class="grid grid-cols-2 gap-2">
+                                 <button onclick="subscribeCreator('${c.id}', 'uah')" class="py-2.5 px-3 rounded-xl gold-btn text-dark-950 font-extrabold text-xs flex items-center justify-center gap-1">
+                                     <span>VIP за ${c.priceUAH} грн</span>
+                                 </button>
+                                 <button onclick="subscribeCreator('${c.id}', 'jars')" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs flex items-center justify-center gap-1 transition">
+                                     <span>За ${c.priceJars} 🫙</span>
+                                 </button>
+                               </div>
+                               <button onclick="openChatModal('${c.id}')" class="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-zinc-300 font-semibold text-xs flex items-center justify-center gap-1.5 transition">
+                                   <i data-lucide="message-square" class="w-3.5 h-3.5 text-amber-400"></i>
+                                   <span>Запитати в чаті (AI)</span>
+                               </button>`
+                        }
                     </div>
                 </article>
             `).join('');
@@ -1101,20 +1071,29 @@
             if (window.lucide) lucide.createIcons();
         };
 
-        // Підписка на дідуся
-        window.subscribeCreator = function(creatorId, currency) {
+        window.filterCreators = function(cat, btn) {
+            document.querySelectorAll('.cat-btn').forEach(b => {
+                b.className = 'cat-btn px-4 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm shrink-0 transition';
+            });
+            if (btn) {
+                btn.className = 'cat-btn active-cat px-4 py-2 rounded-xl bg-amber-500 text-dark-950 font-bold text-xs sm:text-sm shrink-0 transition';
+            }
+            window.renderCreators(cat);
+        };
+
+        window.subscribeCreator = function(creatorId, method) {
             const creator = window.creators.find(c => c.id === creatorId);
             if (!creator || creator.subscribed) return;
 
-            if (currency === 'uah') {
+            if (method === 'uah') {
                 if (window.userBalanceUAH < creator.priceUAH) {
-                    showToast(`❌ Недостатньо гривень! Потрібно ${creator.priceUAH} грн. Отримайте пенсію або увійдіть у клуб!`, 'error');
+                    showToast(`Недостатньо гривень! Потрібно ${creator.priceUAH} грн (натисніть «Пенсія» або зареєструйтесь).`, 'error');
                     return;
                 }
                 window.userBalanceUAH -= creator.priceUAH;
             } else {
                 if (window.userJars < creator.priceJars) {
-                    showToast(`❌ Не вистачає закруток! Потрібно ${creator.priceJars} 🫙.`, 'error');
+                    showToast(`Не вистачає огірків! Потрібно ${creator.priceJars} 🫙.`, 'error');
                     return;
                 }
                 window.userJars -= creator.priceJars;
@@ -1124,132 +1103,88 @@
             saveAccountState();
             window.updateWalletUI();
             window.renderCreators();
-            window.renderFeedPosts();
+            window.updateAuthUI();
             showToast(`🎉 Ви оформили VIP-підписку на ${creator.name}!`, 'success');
         };
 
-        // Модальне вікно перегляду секрету дідуся
-        window.openContentModal = function(creatorId) {
+        window.openCreatorSecret = function(creatorId) {
             const creator = window.creators.find(c => c.id === creatorId);
             if (!creator) return;
-
             document.getElementById('modal-avatar').textContent = creator.avatar;
             document.getElementById('modal-author').textContent = creator.name;
-            document.getElementById('modal-tag').textContent = creator.tag;
-            document.getElementById('modal-post-title').textContent = creator.previewTitle;
-            document.getElementById('modal-secret-visual').innerHTML = creator.secretVisual;
-            document.getElementById('modal-secret-text').textContent = creator.secretText;
-
-            const payload = document.getElementById('secret-payload');
-            const overlay = document.getElementById('lock-overlay');
-
-            if (creator.subscribed) {
-                payload.classList.remove('blur-content');
-                payload.classList.add('unblurred');
-                overlay.classList.add('hidden');
-            } else {
-                payload.classList.add('blur-content');
-                payload.classList.remove('unblurred');
-                overlay.classList.remove('hidden');
-
-                const subUahBtn = document.getElementById('modal-sub-uah-btn');
-                const subJarBtn = document.getElementById('modal-sub-jar-btn');
-                subUahBtn.textContent = `Підписатися за ${creator.priceUAH} грн`;
-                subJarBtn.textContent = `За ${creator.priceJars} 🫙`;
-
-                subUahBtn.onclick = () => {
-                    subscribeCreator(creator.id, 'uah');
-                    if (creator.subscribed) openContentModal(creator.id);
-                };
-                subJarBtn.onclick = () => {
-                    subscribeCreator(creator.id, 'jars');
-                    if (creator.subscribed) openContentModal(creator.id);
-                };
-            }
-
+            document.getElementById('modal-category').textContent = creator.categoryLabel;
+            document.getElementById('modal-title').textContent = creator.previewTitle;
+            document.getElementById('modal-body').innerHTML = `${creator.secretVisual}<p>${creator.secretText}</p>`;
             const modal = document.getElementById('content-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
-            if (window.lucide) lucide.createIcons();
         };
 
-        // Рендер стрічки платних постів Pay-Per-View
-        window.renderFeedPosts = function() {
-            const feedGrid = document.getElementById('feed-grid');
-            if (!feedGrid) return;
+        window.renderFeed = function() {
+            const grid = document.getElementById('feed-grid');
+            if (!grid) return;
 
-            feedGrid.innerHTML = window.feedPosts.map(post => {
-                const creator = window.creators.find(c => c.id === post.creatorId);
-                const isOpen = post.unlocked || (creator && creator.subscribed);
-
-                return `
-                    <div class="glass-card rounded-3xl p-6 border border-white/10 flex flex-col justify-between">
-                        <div>
-                            <div class="flex items-center justify-between gap-2 mb-3">
-                                <div class="flex items-center gap-2.5">
-                                    <span class="text-2xl bg-dark-800 p-2 rounded-xl">${post.avatar}</span>
-                                    <div>
-                                        <div class="font-bold text-white text-sm">${post.author}</div>
-                                        <div class="text-[11px] text-zinc-400">${post.time}</div>
-                                    </div>
+            grid.innerHTML = window.feedPosts.map(post => `
+                <article class="glass-card border ${post.unlocked ? 'border-emerald-500/40' : 'border-white/10'} rounded-3xl p-6 flex flex-col justify-between gap-4 shadow-xl">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-2.5">
+                                <span class="text-2xl bg-dark-800 p-2 rounded-xl">${post.avatar}</span>
+                                <div>
+                                    <div class="font-bold text-white text-sm">${post.author}</div>
+                                    <div class="text-[11px] text-zinc-500">${post.time}</div>
                                 </div>
-                                <span class="text-[10px] sm:text-xs font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                                    ${post.typeBadge}
-                                </span>
                             </div>
-
-                            <h3 class="text-base sm:text-lg font-extrabold text-white mb-2">${post.title}</h3>
-                            <p class="text-xs sm:text-sm text-zinc-400 mb-4">${post.teaser}</p>
-
-                            <div class="rounded-2xl bg-dark-900 border border-white/10 p-4 mb-4 relative">
-                                <p class="text-xs sm:text-sm text-zinc-200 leading-relaxed ${isOpen ? '' : 'blur-content'}">
-                                    ${post.secretBody}
-                                </p>
-                                ${isOpen ? '' : `
-                                    <div class="absolute inset-0 flex items-center justify-center bg-dark-950/50 rounded-2xl">
-                                        <span class="px-3 py-1 rounded-full bg-dark-900 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5">
-                                            <i data-lucide="lock" class="w-3.5 h-3.5"></i> Приватний матеріал
-                                        </span>
-                                    </div>
-                                `}
-                            </div>
+                            <span class="text-[10px] px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold">${post.typeBadge}</span>
                         </div>
 
-                        ${isOpen ? `
-                            <div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">
-                                <i data-lucide="check-circle-2" class="w-4 h-4"></i> Матеріал розблоковано
-                            </div>
-                        ` : `
-                            <div class="flex flex-wrap gap-2">
-                                <button onclick="unlockFeedPost('${post.id}', 'uah')" class="flex-1 py-2.5 px-4 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs">
-                                    Відкрити пост за ${post.priceUAH} грн
-                                </button>
-                                <button onclick="unlockFeedPost('${post.id}', 'jars')" class="py-2.5 px-4 rounded-2xl bg-emerald-600/90 hover:bg-emerald-500 text-white font-bold text-xs transition">
-                                    За ${post.priceJars} 🫙
-                                </button>
-                            </div>
-                        `}
-                    </div>
-                `;
-            }).join('');
+                        <h3 class="font-extrabold text-white text-base sm:text-lg leading-snug">${post.title}</h3>
+                        <p class="text-xs sm:text-sm text-zinc-400">${post.teaser}</p>
 
-            if (window.lucide) lucide.createIcons();
+                        ${post.unlocked
+                            ? `<div class="p-4 rounded-2xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-200 text-xs sm:text-sm leading-relaxed">
+                                 <div class="font-bold text-emerald-400 mb-1">🔓 Ексклюзивний матеріал розблоковано:</div>
+                                 ${post.secretBody}
+                               </div>`
+                            : `<div class="p-4 rounded-2xl bg-dark-900/90 border border-white/10 relative overflow-hidden">
+                                 <p class="text-xs text-zinc-500 blur-sm select-none">${post.secretBody}</p>
+                                 <div class="absolute inset-0 flex items-center justify-center bg-black/50">
+                                     <span class="text-xs font-bold text-amber-300">🔒 Прихований контент Pay-Per-View</span>
+                                 </div>
+                               </div>`
+                        }
+                    </div>
+
+                    ${post.unlocked
+                        ? `<button onclick="openFeedPostModal('${post.id}')" class="w-full py-2.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition">
+                             Відкрити на весь екран
+                           </button>`
+                        : `<div class="grid grid-cols-2 gap-2 pt-2">
+                             <button onclick="unlockFeedPost('${post.id}', 'uah')" class="py-2.5 px-3 rounded-xl gold-btn text-dark-950 font-extrabold text-xs">
+                                 Викупити за ${post.priceUAH} грн
+                             </button>
+                             <button onclick="unlockFeedPost('${post.id}', 'jars')" class="py-2.5 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 font-bold text-xs transition">
+                                 Викупити за ${post.priceJars} 🫙
+                             </button>
+                           </div>`
+                    }
+                </article>
+            `).join('');
         };
 
-        // Покупка окремого посту Pay-Per-View
-        window.unlockFeedPost = function(postId, currency) {
+        window.unlockFeedPost = function(postId, method) {
             const post = window.feedPosts.find(p => p.id === postId);
             if (!post || post.unlocked) return;
 
-            if (currency === 'uah') {
+            if (method === 'uah') {
                 if (window.userBalanceUAH < post.priceUAH) {
-                    showToast(`❌ Потрібно ${post.priceUAH} грн для відкриття цього секрету!`, 'error');
+                    showToast(`Не вистачає гривень! Потрібно ${post.priceUAH} грн.`, 'error');
                     return;
                 }
                 window.userBalanceUAH -= post.priceUAH;
             } else {
                 if (window.userJars < post.priceJars) {
-                    showToast(`❌ Потрібно ${post.priceJars} 🫙 для відкриття цього посту!`, 'error');
+                    showToast(`Не вистачає банок огірків! Потрібно ${post.priceJars} 🫙.`, 'error');
                     return;
                 }
                 window.userJars -= post.priceJars;
@@ -1258,22 +1193,38 @@
             post.unlocked = true;
             saveAccountState();
             window.updateWalletUI();
-            window.renderFeedPosts();
-            showToast('🔓 Секретний матеріал розблоковано!', 'success');
+            window.renderFeed();
+            window.updateAuthUI();
+            showToast(`🔓 Пост «${post.title}» успішно викуплено!`, 'success');
         };
 
-        // Живий AI-чат із дідусями через Gemini API
+        window.openFeedPostModal = function(postId) {
+            const post = window.feedPosts.find(p => p.id === postId);
+            if (!post) return;
+            document.getElementById('modal-avatar').textContent = post.avatar;
+            document.getElementById('modal-author').textContent = post.author;
+            document.getElementById('modal-category').textContent = post.typeBadge;
+            document.getElementById('modal-title').textContent = post.title;
+            document.getElementById('modal-body').innerHTML = `<p>${post.secretBody}</p>`;
+            const modal = document.getElementById('content-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // ==========================================
+        // ЖИВИЙ AI-ЧАТ З ДІДУСЯМИ (GEMINI API)
+        // ==========================================
         window.openChatModal = function(creatorId) {
             const creator = window.creators.find(c => c.id === creatorId);
             if (!creator) return;
-
             activeCreatorId = creatorId;
+
             document.getElementById('chat-avatar').textContent = creator.avatar;
             document.getElementById('chat-author').textContent = creator.name;
 
             if (!chatHistories[creatorId]) {
                 chatHistories[creatorId] = [
-                    { sender: 'did', text: `Здоров був, онучку! Це ${creator.name}. Пиши, поки окуляри знайшов і чай не вистиг!` }
+                    { sender: 'did', text: `Здоров був, онучку! Це ${creator.name}. Пиши, що цікавить — поки бабця не покликала обідати, все розкажу!` }
                 ];
                 chatApiHistories[creatorId] = [];
             }
@@ -1282,40 +1233,32 @@
             const modal = document.getElementById('chat-modal');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
         };
 
         function renderChatMessages() {
-            const container = document.getElementById('chat-messages');
-            if (!container || !activeCreatorId) return;
+            const box = document.getElementById('chat-messages');
+            if (!box || !activeCreatorId) return;
+            const list = chatHistories[activeCreatorId] || [];
 
-            const msgs = chatHistories[activeCreatorId] || [];
-            container.innerHTML = msgs.map(m => {
-                if (m.sender === 'user') {
-                    return `
-                        <div class="flex justify-end">
-                            <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-amber-500 text-dark-950 font-medium text-xs sm:text-sm">
-                                ${m.text}
-                            </div>
-                        </div>
-                    `;
-                }
-                return `
-                    <div class="flex justify-start">
-                        <div class="max-w-[82%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-dark-800 border border-white/10 text-zinc-200 text-xs sm:text-sm leading-relaxed">
-                            ${m.text}
-                        </div>
-                    </div>
-                `;
-            }).join('');
+            box.innerHTML = list.map(m => m.sender === 'user'
+                ? `<div class="flex justify-end">
+                     <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl rounded-br-sm bg-amber-500 text-dark-950 font-semibold text-xs sm:text-sm shadow">${m.text}</div>
+                   </div>`
+                : `<div class="flex justify-start">
+                     <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-bl-sm bg-dark-800 border border-white/10 text-zinc-200 text-xs sm:text-sm leading-relaxed shadow">${m.text}</div>
+                   </div>`
+            ).join('');
 
-            container.scrollTop = container.scrollHeight;
+            box.scrollTop = box.scrollHeight;
         }
 
-        window.sendQuickQuestion = function(text) {
+        window.sendQuickQuestion = function(q) {
             const input = document.getElementById('chat-input');
-            if (!input) return;
-            input.value = text;
-            handleChatSubmit(new Event('submit'));
+            if (input) {
+                input.value = q;
+                handleChatSubmit(new Event('submit'));
+            }
         };
 
         window.handleChatSubmit = async function(e) {
@@ -1324,56 +1267,31 @@
 
             const input = document.getElementById('chat-input');
             const submitBtn = document.getElementById('chat-submit-btn');
-            const userText = input.value.trim();
-            if (!userText) return;
+            const text = input.value.trim();
+            if (!text) return;
 
             const creator = window.creators.find(c => c.id === activeCreatorId);
             if (!creator) return;
 
             input.value = '';
-            chatHistories[activeCreatorId].push({ sender: 'user', text: userText });
-            chatHistories[activeCreatorId].push({ sender: 'did', text: '⏳ Надягає окуляри та друкує одним пальцем...' });
+            chatHistories[activeCreatorId].push({ sender: 'user', text });
             renderChatMessages();
 
             isChatGenerating = true;
             if (submitBtn) submitBtn.disabled = true;
 
+            chatHistories[activeCreatorId].push({ sender: 'did', text: '👓 Дід шукає окуляри та друкує відповідь...' });
+            renderChatMessages();
+
             try {
-                const apiKey = "";
-                const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
-
-                chatApiHistories[activeCreatorId].push({
-                    role: 'user',
-                    parts: [{ text: userText }]
-                });
-
-                const response = await fetch(url, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        systemInstruction: {
-                            parts: [{ text: creator.personaPrompt }]
-                        },
-                        contents: chatApiHistories[activeCreatorId]
-                    })
-                });
-
-                const data = await response.json();
-                const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text
-                    || 'Ех, зв’язок у погребі трохи підводить, але ти тримай хвоста пістолетом!';
-
-                chatApiHistories[activeCreatorId].push({
-                    role: 'model',
-                    parts: [{ text: replyText }]
-                });
-
+                const reply = await fetchDidGeminiReply(creator, text);
                 chatHistories[activeCreatorId].pop();
-                chatHistories[activeCreatorId].push({ sender: 'did', text: replyText });
+                chatHistories[activeCreatorId].push({ sender: 'did', text: reply });
             } catch (err) {
                 chatHistories[activeCreatorId].pop();
                 chatHistories[activeCreatorId].push({
                     sender: 'did',
-                    text: 'Ох, тиск на погоду стрибнув, інтернет у селі блимнув! Але ти заходь на риболовлю, там усе обговоримо.'
+                    text: 'Ох, онучку, зв’язок у погребі поганий, тиск на погоду скаче! Але запам’ятай: головне — не поспішати і тримати ноги в теплі!'
                 });
             } finally {
                 isChatGenerating = false;
@@ -1382,33 +1300,58 @@
             }
         };
 
-        // ==========================================
-        // СИСТЕМА РЕЄСТРАЦІЇ ТА АВТОРИЗАЦІЇ (GOOGLE / IPHONE)
-        // ==========================================
+        async function fetchDidGeminiReply(creator, userMessage) {
+            const apiKey = "";
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
 
-        function saveAccountState() {
-            if (window.currentUserProfile && window.currentUserProfile.email) {
-                window.savedAccounts[window.currentUserProfile.email] = {
-                    ...window.currentUserProfile,
-                    balanceUAH: window.userBalanceUAH,
-                    jars: window.userJars,
-                    lastPensionClaimAt: window.lastPensionClaimAt || 0,
-                    subscribedIds: window.creators.filter(c => c.subscribed).map(c => c.id),
-                    unlockedPostIds: window.feedPosts.filter(p => p.unlocked).map(p => p.id)
-                };
+            const history = chatApiHistories[creator.id] || [];
+            history.push({ role: 'user', parts: [{ text: userMessage }] });
+
+            const payload = {
+                contents: history,
+                systemInstruction: {
+                    parts: [{ text: `${creator.personaPrompt} Відповідай виключно українською мовою, колоритно та по-доброму.` }]
+                }
+            };
+
+            let delay = 1000;
+            for (let attempt = 0; attempt < 4; attempt++) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error('HTTP ' + response.status);
+                    const result = await response.json();
+                    const replyText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (replyText) {
+                        history.push({ role: 'model', parts: [{ text: replyText }] });
+                        chatApiHistories[creator.id] = history.slice(-10);
+                        return replyText.trim();
+                    }
+                    throw new Error('Empty response');
+                } catch (err) {
+                    if (attempt === 3) throw err;
+                    await new Promise(r => setTimeout(r, delay));
+                    delay *= 2;
+                }
             }
-            if (window.syncProfileToCloud) window.syncProfileToCloud();
         }
 
-        window.openAuthModal = function() {
+        // ==========================================
+        // АВТОРИЗАЦІЯ ТА РЕЄСТРАЦІЯ З ПАРОЛЕМ
+        // ==========================================
+        window.openAuthModal = function(initialTab) {
             const modal = document.getElementById('auth-modal');
             if (!modal) return;
 
             if (window.currentUserProfile) {
-                showUserProfileView();
+                showLoggedInProfileView();
             } else {
-                backToOAuthProviders();
-                renderSavedAccountsList();
+                const hasAccounts = Object.keys(window.savedAccounts).length > 0;
+                const tabToOpen = initialTab || (hasAccounts ? 'login' : 'register');
+                switchAuthTab(tabToOpen);
             }
 
             modal.classList.remove('hidden');
@@ -1418,217 +1361,210 @@
 
         window.switchAuthTab = function(tab) {
             selectedAuthTab = tab;
-            const loginTab = document.getElementById('tab-login');
-            const regTab = document.getElementById('tab-register');
-            const googleLabel = document.getElementById('google-btn-label');
-            const appleLabel = document.getElementById('apple-btn-label');
+            const tabLogin = document.getElementById('tab-login');
+            const tabRegister = document.getElementById('tab-register');
+            const oauthStep = document.getElementById('oauth-step');
+            const loginBox = document.getElementById('oauth-login-box');
+            const providerBox = document.getElementById('oauth-provider-box');
+            const profileBox = document.getElementById('user-profile-box');
+            const authTabs = document.getElementById('auth-tabs');
+
+            if (authTabs) authTabs.classList.remove('hidden');
+            if (profileBox) profileBox.classList.add('hidden');
+            if (loginBox) loginBox.classList.add('hidden');
+            if (providerBox) providerBox.classList.add('hidden');
+            if (oauthStep) oauthStep.classList.remove('hidden');
 
             if (tab === 'login') {
-                loginTab.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition';
-                regTab.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition';
-                if (googleLabel) googleLabel.textContent = 'Увійти через Google';
-                if (appleLabel) appleLabel.textContent = 'Увійти через Apple ID (iPhone)';
+                if (tabLogin) tabLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition';
+                if (tabRegister) tabRegister.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition';
+                document.getElementById('google-btn-label').textContent = 'Увійти через Google';
+                document.getElementById('apple-btn-label').textContent = 'Увійти з Apple ID (iPhone)';
+                renderSavedAccountsList();
             } else {
-                regTab.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition';
-                loginTab.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition';
-                if (googleLabel) googleLabel.textContent = 'Реєстрація через Google';
-                if (appleLabel) appleLabel.textContent = 'Реєстрація з Apple ID (iPhone)';
+                if (tabRegister) tabRegister.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold bg-amber-500 text-dark-950 transition';
+                if (tabLogin) tabLogin.className = 'py-2 rounded-xl text-xs sm:text-sm font-bold text-zinc-400 hover:text-white transition';
+                document.getElementById('google-btn-label').textContent = 'Реєстрація через Google';
+                document.getElementById('apple-btn-label').textContent = 'Реєстрація з Apple ID (iPhone)';
+                document.getElementById('saved-accounts-container').classList.add('hidden');
             }
+            if (window.lucide) lucide.createIcons();
         };
 
         function renderSavedAccountsList() {
             const container = document.getElementById('saved-accounts-container');
-            const list = document.getElementById('saved-accounts-list');
-            if (!container || !list) return;
+            const listEl = document.getElementById('saved-accounts-list');
+            const accounts = Object.values(window.savedAccounts);
 
-            const accounts = Object.values(window.savedAccounts || {});
-            if (accounts.length === 0) {
+            if (!accounts.length || selectedAuthTab !== 'login') {
                 container.classList.add('hidden');
                 return;
             }
 
             container.classList.remove('hidden');
-            list.innerHTML = accounts.map(acc => `
-                <button type="button" onclick="quickLoginSavedAccount('${acc.email}')" class="w-full p-2.5 rounded-2xl bg-dark-900 hover:bg-dark-800 border border-amber-500/30 flex items-center justify-between transition text-left">
+            listEl.innerHTML = accounts.map(acc => `
+                <button type="button" onclick="prepareSavedAccountLogin('${acc.email}')" class="w-full p-2.5 rounded-2xl bg-dark-900 hover:bg-dark-800 border border-amber-500/30 flex items-center justify-between gap-2 text-left transition">
                     <div class="flex items-center gap-2.5 min-w-0">
                         <span class="text-xl bg-dark-800 p-1.5 rounded-xl">${acc.avatar || '😎'}</span>
                         <div class="min-w-0">
-                            <div class="text-xs font-bold text-white truncate">${acc.name}</div>
-                            <div class="text-[11px] text-zinc-400 truncate">${acc.email} • ${acc.balanceUAH || 0} грн</div>
+                            <div class="font-bold text-white text-xs truncate">${acc.name}</div>
+                            <div class="text-[11px] text-zinc-400 truncate">${acc.email}</div>
                         </div>
                     </div>
-                    <span class="px-2.5 py-1 rounded-xl bg-amber-500/20 text-amber-300 text-[11px] font-bold shrink-0">
-                        Увійти
-                    </span>
+                    <span class="text-[11px] font-bold text-amber-400 shrink-0">Ввести пароль →</span>
                 </button>
             `).join('');
         }
 
-        window.quickLoginSavedAccount = function(email) {
-            const saved = window.savedAccounts[email];
-            if (!saved) return;
-
-            window.currentUserProfile = {
-                name: saved.name,
-                email: saved.email,
-                provider: saved.provider || 'google',
-                avatar: saved.avatar || '😎'
-            };
-            window.userBalanceUAH = saved.balanceUAH || 0;
-            window.userJars = saved.jars || 0;
-            window.lastPensionClaimAt = saved.lastPensionClaimAt || 0;
-
-            window.creators.forEach(c => {
-                c.subscribed = Array.isArray(saved.subscribedIds) && saved.subscribedIds.includes(c.id);
-            });
-            window.feedPosts.forEach(p => {
-                p.unlocked = Array.isArray(saved.unlockedPostIds) && saved.unlockedPostIds.includes(p.id);
-            });
-
-            window.updateWalletUI();
-            window.updateAuthHeaderUI();
-            window.updatePensionCooldownUI();
-            window.renderCreators();
-            window.renderFeedPosts();
-            closeModal('auth-modal');
-            showToast(`👋 З поверненням у клуб, ${saved.name}!`, 'success');
+        window.prepareSavedAccountLogin = function(email) {
+            const acc = window.savedAccounts[email];
+            if (!acc) return;
+            selectedOAuthProvider = acc.provider || 'google';
+            document.getElementById('oauth-step').classList.add('hidden');
+            document.getElementById('oauth-login-box').classList.remove('hidden');
+            document.getElementById('login-email').value = acc.email;
+            document.getElementById('login-password').value = '';
+            document.getElementById('login-provider-badge').textContent = selectedOAuthProvider === 'apple' ? '' : 'G';
+            document.getElementById('login-dialog-title').textContent = `Вхід для ${acc.name}`;
         };
 
-        window.startOAuthFlow = async function(provider) {
+        window.startOAuthFlow = function(provider) {
             selectedOAuthProvider = provider;
-
-            // Спроба реального OAuth вікна, якщо дозволено оточенням
-            if (window.triggerNativeOAuth) {
-                const oauthUser = await window.triggerNativeOAuth(provider);
-                if (oauthUser && oauthUser.email) {
-                    const existing = window.savedAccounts[oauthUser.email];
-                    if (existing) {
-                        quickLoginSavedAccount(oauthUser.email);
-                        return;
-                    }
-                    document.getElementById('reg-name').value = oauthUser.name;
-                    document.getElementById('reg-email').value = oauthUser.email;
-                }
-            }
-
             document.getElementById('oauth-step').classList.add('hidden');
-            document.getElementById('user-profile-box').classList.add('hidden');
-            document.getElementById('oauth-provider-box').classList.remove('hidden');
 
-            const badge = document.getElementById('provider-icon-badge');
-            const title = document.getElementById('provider-dialog-title');
-            const emailLabel = document.getElementById('reg-email-label');
-            const emailInput = document.getElementById('reg-email');
-
-            if (provider === 'apple') {
-                badge.textContent = '';
-                title.textContent = 'Авторизація через Apple ID (iPhone)';
-                emailLabel.textContent = 'Apple ID / iCloud пошта';
-                emailInput.placeholder = 'ivan.petrenko@icloud.com';
+            if (selectedAuthTab === 'login') {
+                document.getElementById('oauth-login-box').classList.remove('hidden');
+                document.getElementById('login-provider-badge').textContent = provider === 'apple' ? '' : 'G';
+                document.getElementById('login-dialog-title').textContent = provider === 'apple' ? 'Вхід через Apple ID' : 'Вхід через Google';
             } else {
-                badge.textContent = 'G';
-                title.textContent = 'Авторизація через Google Акаунт';
-                emailLabel.textContent = 'Пошта Google';
-                emailInput.placeholder = 'ivan.petrenko@gmail.com';
+                document.getElementById('oauth-provider-box').classList.remove('hidden');
+                document.getElementById('provider-icon-badge').textContent = provider === 'apple' ? '' : 'G';
+                document.getElementById('provider-dialog-title').textContent = provider === 'apple' ? 'Реєстрація через Apple ID' : 'Реєстрація через Google';
+                document.getElementById('reg-email-label').textContent = provider === 'apple' ? 'Пошта Apple ID (iCloud)' : 'Пошта Google';
             }
         };
 
         window.backToOAuthProviders = function() {
+            document.getElementById('oauth-login-box').classList.add('hidden');
             document.getElementById('oauth-provider-box').classList.add('hidden');
-            document.getElementById('user-profile-box').classList.add('hidden');
             document.getElementById('oauth-step').classList.remove('hidden');
-            document.getElementById('auth-tabs').classList.remove('hidden');
         };
 
         window.selectRegAvatar = function(emoji, btn) {
             selectedRegAvatar = emoji;
-            document.querySelectorAll('.avatar-opt').forEach(el => {
-                el.classList.remove('active-avatar', 'bg-amber-500/20', 'border-amber-500');
-                el.classList.add('bg-dark-800', 'border-white/10');
+            document.querySelectorAll('.avatar-opt').forEach(b => {
+                b.className = 'avatar-opt py-2 rounded-xl bg-dark-800 border border-white/10 text-xl hover:border-white/30';
             });
-            btn.classList.add('active-avatar', 'bg-amber-500/20', 'border-amber-500');
-            btn.classList.remove('bg-dark-800', 'border-white/10');
+            if (btn) {
+                btn.className = 'avatar-opt active-avatar py-2 rounded-xl bg-amber-500/20 border border-amber-500 text-xl';
+            }
         };
 
         window.completeRegistration = function(e) {
             e.preventDefault();
-            const nameInput = document.getElementById('reg-name');
-            const emailInput = document.getElementById('reg-email');
-            const name = nameInput.value.trim();
-            const email = emailInput.value.trim().toLowerCase();
+            const name = document.getElementById('reg-name').value.trim();
+            const email = document.getElementById('reg-email').value.trim().toLowerCase();
+            const password = document.getElementById('reg-password').value;
 
-            if (!name || !email) return;
-
-            // Якщо акаунт вже існує в реєстрі — відновлюємо його прогрес
-            if (window.savedAccounts[email]) {
-                window.savedAccounts[email].name = name;
-                window.savedAccounts[email].avatar = selectedRegAvatar;
-                quickLoginSavedAccount(email);
+            if (!name || !email || password.length < 4) {
+                showToast('Заповніть ім’я, пошту та пароль (мінімум 4 символи).', 'error');
                 return;
             }
 
-            window.currentUserProfile = {
+            if (window.savedAccounts[email]) {
+                showToast('Акаунт із цією поштою вже існує! Перейдіть на вкладку «Вхід у клуб».', 'error');
+                switchAuthTab('login');
+                prepareSavedAccountLogin(email);
+                return;
+            }
+
+            const newAccount = {
                 name,
                 email,
+                password,
                 provider: selectedOAuthProvider,
-                avatar: selectedRegAvatar
+                avatar: selectedRegAvatar,
+                balanceUAH: 300,
+                jars: 3,
+                lastPensionClaimAt: 0,
+                subscribedIds: [],
+                unlockedPostIds: []
             };
 
-            // Вітальний бонус при першій реєстрації нового акаунта
-            window.userBalanceUAH += 300;
-            window.userJars += 3;
+            window.savedAccounts[email] = newAccount;
+            applyAccountToState(newAccount);
+            persistLocalStorageState();
 
-            saveAccountState();
             window.updateWalletUI();
-            window.updateAuthHeaderUI();
             window.updatePensionCooldownUI();
+            window.renderCreators();
+            window.renderFeed();
+            window.updateAuthUI();
             closeModal('auth-modal');
-
-            showToast(`🎉 Ласкаво просимо, ${name}! Нараховано +300 грн та +3 🫙!`, 'success');
+            showToast(`🪪 Вітаємо в клубі, ${name}! Нараховано +300 грн та +3 🫙!`, 'success');
         };
 
-        function showUserProfileView() {
-            if (!window.currentUserProfile) return;
+        window.submitLoginForm = function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value.trim().toLowerCase();
+            const password = document.getElementById('login-password').value;
+
+            const acc = window.savedAccounts[email];
+            if (!acc) {
+                showToast('Акаунт із такою поштою не знайдено. Спочатку зареєструйтеся!', 'error');
+                return;
+            }
+
+            if (acc.password !== password) {
+                showToast('❌ Невірний пароль! Спробуйте ще раз.', 'error');
+                return;
+            }
+
+            applyAccountToState(acc);
+            persistLocalStorageState();
+
+            window.updateWalletUI();
+            window.updatePensionCooldownUI();
+            window.renderCreators();
+            window.renderFeed();
+            window.updateAuthUI();
+            closeModal('auth-modal');
+            showToast(`👋 З поверненням, ${acc.name}!`, 'success');
+        };
+
+        function showLoggedInProfileView() {
+            const p = window.currentUserProfile;
+            if (!p) return;
 
             document.getElementById('auth-tabs').classList.add('hidden');
             document.getElementById('oauth-step').classList.add('hidden');
+            document.getElementById('oauth-login-box').classList.add('hidden');
             document.getElementById('oauth-provider-box').classList.add('hidden');
             document.getElementById('user-profile-box').classList.remove('hidden');
 
-            document.getElementById('profile-card-avatar').textContent = window.currentUserProfile.avatar;
-            document.getElementById('profile-card-name').textContent = window.currentUserProfile.name;
-            document.getElementById('profile-card-email').textContent = window.currentUserProfile.email;
-            document.getElementById('profile-provider-badge').textContent =
-                window.currentUserProfile.provider === 'apple' ? ' iPhone' : 'G Google';
+            document.getElementById('profile-card-avatar').textContent = p.avatar;
+            document.getElementById('profile-card-name').textContent = p.name;
+            document.getElementById('profile-card-email').textContent = p.email;
+            document.getElementById('profile-provider-badge').textContent = p.provider === 'apple' ? ' iPhone' : 'G Google';
 
             const subsCount = window.creators.filter(c => c.subscribed).length;
-            const postsCount = window.feedPosts.filter(p => p.unlocked).length;
+            const postsCount = window.feedPosts.filter(post => post.unlocked).length;
             document.getElementById('profile-subs-count').textContent = subsCount;
             document.getElementById('profile-posts-count').textContent = postsCount;
         }
 
-        window.updateAuthHeaderUI = function() {
-            const slot = document.getElementById('auth-header-slot');
-            if (!slot) return;
+        window.updateAuthUI = function() {
+            const btnLabel = document.getElementById('header-auth-label');
+            const btn = document.getElementById('header-auth-btn');
+            if (!btnLabel || !btn) return;
 
-            if (!window.currentUserProfile) {
-                slot.innerHTML = `
-                    <button onclick="openAuthModal()" class="px-3.5 py-2 sm:px-4 sm:py-2 rounded-2xl gold-btn text-dark-950 font-extrabold text-xs sm:text-sm flex items-center gap-1.5 shadow-lg shadow-amber-500/20">
-                        <i data-lucide="log-in" class="w-4 h-4"></i>
-                        <span>Увійти</span>
-                    </button>
-                `;
+            if (window.currentUserProfile) {
+                btnLabel.textContent = `${window.currentUserProfile.avatar} ${window.currentUserProfile.name}`;
+                btn.className = 'px-3.5 py-2 rounded-2xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-500/40 text-amber-300 font-bold text-xs sm:text-sm flex items-center gap-2 transition';
             } else {
-                const badgeText = window.currentUserProfile.provider === 'apple' ? '' : 'G';
-                slot.innerHTML = `
-                    <button onclick="openAuthModal()" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-2xl bg-dark-800 hover:bg-dark-700 border border-amber-500/35 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition">
-                        <span class="text-base">${window.currentUserProfile.avatar}</span>
-                        <span class="max-w-[90px] sm:max-w-[130px] truncate">${window.currentUserProfile.name}</span>
-                        <span class="text-[10px] px-1.5 py-0.5 rounded-md bg-amber-500/20 text-amber-300 font-extrabold">${badgeText}</span>
-                    </button>
-                `;
+                btnLabel.textContent = 'Увійти';
+                btn.className = 'px-3.5 py-2 rounded-2xl bg-white/10 hover:bg-white/15 border border-white/15 text-white font-bold text-xs sm:text-sm flex items-center gap-2 transition';
             }
-            if (window.lucide) lucide.createIcons();
         };
 
         window.logoutUser = function() {
@@ -1636,43 +1572,35 @@
             window.currentUserProfile = null;
             window.userBalanceUAH = 0;
             window.userJars = 0;
-
+            window.lastPensionClaimAt = 0;
             window.creators.forEach(c => { c.subscribed = false; });
             window.feedPosts.forEach(p => { p.unlocked = false; });
+            persistLocalStorageState();
 
             window.updateWalletUI();
-            window.updateAuthHeaderUI();
             window.updatePensionCooldownUI();
             window.renderCreators();
-            window.renderFeedPosts();
+            window.renderFeed();
+            window.updateAuthUI();
             closeModal('auth-modal');
-            showToast('👋 Ви вийшли з акаунта. Дані збережено для швидкого входу!', 'info');
+            showToast('Ви вийшли з акаунта. Профіль збережено — можете увійти знову за паролем.', 'info');
         };
 
-        // Фільтрація категорій та старт додатку
+        // ==========================================
+        // ІНІЦІАЛІЗАЦІЯ ПРИ ЗАВАНТАЖЕННІ СТОРІНКИ
+        // ==========================================
         document.addEventListener('DOMContentLoaded', () => {
-            const filterBtns = document.querySelectorAll('.cat-btn');
-            filterBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    filterBtns.forEach(b => {
-                        b.classList.remove('active', 'bg-amber-500', 'text-dark-950', 'shadow-lg', 'shadow-amber-500/25');
-                        b.classList.add('bg-dark-800', 'text-zinc-300', 'border', 'border-white/10');
-                    });
-                    btn.classList.add('active', 'bg-amber-500', 'text-dark-950', 'shadow-lg', 'shadow-amber-500/25');
-                    btn.classList.remove('bg-dark-800', 'text-zinc-300', 'border', 'border-white/10');
-
-                    currentCategory = btn.getAttribute('data-cat') || 'all';
-                    window.renderCreators();
-                });
-            });
-
+            loadLocalStorageState();
             window.updateWalletUI();
-            window.updateAuthHeaderUI();
             window.updatePensionCooldownUI();
+            window.updateAuthUI();
             window.renderCreators();
-            window.renderFeedPosts();
-            setInterval(window.updatePensionCooldownUI, 1000);
+            window.renderFeed();
             if (window.lucide) lucide.createIcons();
+
+            setInterval(() => {
+                window.updatePensionCooldownUI();
+            }, 1000);
         });
     </script>
 </body>
